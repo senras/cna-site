@@ -1,0 +1,716 @@
+{
+  "source_site": "https://centronikkei.org.ar",
+  "captured_at": "2026-12-15",
+  "summary": {
+    "active_images": 55,
+    "archive_wp_images": 22,
+    "total_images": 77,
+    "videos": 6,
+    "documents": 1
+  },
+  "images": {
+    "active_site": [
+      {
+        "local_path": "src/assets/images/branding/logo-cna-web.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/logo-cna-web.png",
+        "category": "images/branding",
+        "description": "Logo principal del header (Centro Nikkei Argentino)",
+        "bytes": 5394,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/branding/cna-fav.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/cna-fav.png",
+        "category": "images/branding",
+        "description": "Favicon, logo mobile y logo footer",
+        "bytes": 941,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/branding/background-header.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/background-header.png",
+        "category": "images/branding",
+        "description": "Fondo CSS del header",
+        "bytes": 1267,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/branding/background-header-linea.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/background-header-linea.png",
+        "category": "images/branding",
+        "description": "Línea decorativa CSS del header",
+        "bytes": 1269,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/home/banner-jdn-2022.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/JDN2022-Bases_Banner-Drive.png",
+        "category": "images/home",
+        "description": "Banner Hero Slider Revolution (XXXVII Joven Destacado Nikkei 22)",
+        "bytes": 30989,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/home/background-banner-cursos.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/background-banner-cursos.png",
+        "category": "images/home",
+        "description": "Fondo CSS del banner CTA de Cursos",
+        "bytes": 139265,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/home/logo-fana.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/logo-fana-1.jpg",
+        "category": "images/home",
+        "description": "Logo FANA",
+        "bytes": 9457,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/home/logo-unicin.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/logo-unicin-1.jpg",
+        "category": "images/home",
+        "description": "Logo UNICIN",
+        "bytes": 10238,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/home/logo-apn.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/logo-apn-1.jpg",
+        "category": "images/home",
+        "description": "Logo APN",
+        "bytes": 8393,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/confra/confra-delegacion-01.jpeg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/10.jpeg",
+        "category": "images/confra",
+        "description": "Foto delegación argentina CONFRA",
+        "bytes": 333035,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/confra/confra-evento-02.jpeg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/11.jpeg",
+        "category": "images/confra",
+        "description": "Foto evento CONFRA",
+        "bytes": 175671,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/jdn-2024-membrete.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/2024-09-14-19_40_23-MEMBRETE-A4-Documento-A4-Canva.png",
+        "category": "images/jdn",
+        "description": "Membrete/Banner JDN 2024",
+        "bytes": 435308,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2024/jdn-2024-01.jpeg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/WhatsApp-Image-2024-09-14-at-20.22.19-2-1.jpeg",
+        "category": "images/jdn/2024",
+        "description": "Galería JDN 2024 - Foto 1",
+        "bytes": 92045,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2024/jdn-2024-02.jpeg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/WhatsApp-Image-2024-09-14-at-20.23.06-2.jpeg",
+        "category": "images/jdn/2024",
+        "description": "Galería JDN 2024 - Foto 2",
+        "bytes": 119192,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2024/jdn-2024-03.jpeg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/WhatsApp-Image-2024-09-14-at-20.22.20-2-1.jpeg",
+        "category": "images/jdn/2024",
+        "description": "Galería JDN 2024 - Foto 3",
+        "bytes": 76240,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2024/jdn-2024-04.jpeg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/WhatsApp-Image-2024-09-14-at-20.22.19-1-1.jpeg",
+        "category": "images/jdn/2024",
+        "description": "Galería JDN 2024 - Foto 4",
+        "bytes": 83179,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2024/jdn-2024-05.jpeg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/WhatsApp-Image-2024-09-14-at-20.22.19-2.jpeg",
+        "category": "images/jdn/2024",
+        "description": "Galería JDN 2024 - Foto 5",
+        "bytes": 87992,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2024/jdn-2024-06.jpeg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/WhatsApp-Image-2024-09-14-at-20.22.18-1.jpeg",
+        "category": "images/jdn/2024",
+        "description": "Galería JDN 2024 - Foto 6",
+        "bytes": 78555,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2024/jdn-2024-07.jpeg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/WhatsApp-Image-2024-09-14-at-20.23.06-1-1.jpeg",
+        "category": "images/jdn/2024",
+        "description": "Galería JDN 2024 - Foto 7",
+        "bytes": 101424,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2022/jdn-2022-01.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/20221210205624__MG_8979.jpg",
+        "category": "images/jdn/2022",
+        "description": "Galería JDN 2022 - Foto 1",
+        "bytes": 950286,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2022/jdn-2022-02.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/20221210204350__MG_8955.jpg",
+        "category": "images/jdn/2022",
+        "description": "Galería JDN 2022 - Foto 2",
+        "bytes": 572911,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2022/jdn-2022-03.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/20221210204516__MG_8961.jpg",
+        "category": "images/jdn/2022",
+        "description": "Galería JDN 2022 - Foto 3",
+        "bytes": 501538,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2022/jdn-2022-04.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/20221210203342__MG_8930.jpg",
+        "category": "images/jdn/2022",
+        "description": "Galería JDN 2022 - Foto 4",
+        "bytes": 681319,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2022/jdn-2022-05.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/20221210203730__MG_8937.jpg",
+        "category": "images/jdn/2022",
+        "description": "Galería JDN 2022 - Foto 5",
+        "bytes": 696021,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/jdn/2022/jdn-2022-06.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/20221210204040__MG_8944.jpg",
+        "category": "images/jdn/2022",
+        "description": "Galería JDN 2022 - Foto 6",
+        "bytes": 585981,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/concurso-oratoria-2019/oratoria-2019-01.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/6-4.jpg",
+        "category": "images/galeria/concurso-oratoria-2019",
+        "description": "Concurso de Oratoria 2019 - Foto 1",
+        "bytes": 115988,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/concurso-oratoria-2019/oratoria-2019-02.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/5-4.jpg",
+        "category": "images/galeria/concurso-oratoria-2019",
+        "description": "Concurso de Oratoria 2019 - Foto 2",
+        "bytes": 95830,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/concurso-oratoria-2019/oratoria-2019-03.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/4-4.jpg",
+        "category": "images/galeria/concurso-oratoria-2019",
+        "description": "Concurso de Oratoria 2019 - Foto 3",
+        "bytes": 97591,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/concurso-oratoria-2019/oratoria-2019-04.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/3-4.jpg",
+        "category": "images/galeria/concurso-oratoria-2019",
+        "description": "Concurso de Oratoria 2019 - Foto 4",
+        "bytes": 110088,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/concurso-oratoria-2019/oratoria-2019-05.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/2-4.jpg",
+        "category": "images/galeria/concurso-oratoria-2019",
+        "description": "Concurso de Oratoria 2019 - Foto 5",
+        "bytes": 115398,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/dia-internacional-nikkei-2019/dia-nikkei-2019-01.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/19-1.jpg",
+        "category": "images/galeria/dia-internacional-nikkei-2019",
+        "description": "Día Internacional del Nikkei 2019 - Foto 1",
+        "bytes": 117608,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/dia-internacional-nikkei-2019/dia-nikkei-2019-02.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/7-2.jpg",
+        "category": "images/galeria/dia-internacional-nikkei-2019",
+        "description": "Día Internacional del Nikkei 2019 - Foto 2",
+        "bytes": 112613,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/dia-internacional-nikkei-2019/dia-nikkei-2019-03.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/10-1.jpg",
+        "category": "images/galeria/dia-internacional-nikkei-2019",
+        "description": "Día Internacional del Nikkei 2019 - Foto 3",
+        "bytes": 153169,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/dia-internacional-nikkei-2019/dia-nikkei-2019-04.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/6-2.jpg",
+        "category": "images/galeria/dia-internacional-nikkei-2019",
+        "description": "Día Internacional del Nikkei 2019 - Foto 4",
+        "bytes": 97810,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/dia-internacional-nikkei-2019/dia-nikkei-2019-05.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/17-1-e1569329537252.jpg",
+        "category": "images/galeria/dia-internacional-nikkei-2019",
+        "description": "Día Internacional del Nikkei 2019 - Foto 5",
+        "bytes": 78448,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/joven-destacado-nikkei-2019/jdn-2019-01.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/16-2.jpg",
+        "category": "images/galeria/joven-destacado-nikkei-2019",
+        "description": "Joven Destacado Nikkei 2019 - Foto 1",
+        "bytes": 65329,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/joven-destacado-nikkei-2019/jdn-2019-02.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/15-2.jpg",
+        "category": "images/galeria/joven-destacado-nikkei-2019",
+        "description": "Joven Destacado Nikkei 2019 - Foto 2",
+        "bytes": 66689,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/joven-destacado-nikkei-2019/jdn-2019-03.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/7-3.jpg",
+        "category": "images/galeria/joven-destacado-nikkei-2019",
+        "description": "Joven Destacado Nikkei 2019 - Foto 3",
+        "bytes": 48864,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/joven-destacado-nikkei-2019/jdn-2019-04.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/8-2.jpg",
+        "category": "images/galeria/joven-destacado-nikkei-2019",
+        "description": "Joven Destacado Nikkei 2019 - Foto 4",
+        "bytes": 54843,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/joven-destacado-nikkei-2019/jdn-2019-05.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/9-2.jpg",
+        "category": "images/galeria/joven-destacado-nikkei-2019",
+        "description": "Joven Destacado Nikkei 2019 - Foto 5",
+        "bytes": 96463,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/fiesta-fin-de-curso-2018/fin-curso-2018-01.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/9-3.jpg",
+        "category": "images/galeria/fiesta-fin-de-curso-2018",
+        "description": "Fiesta de Fin de Curso 2018 - Foto 1",
+        "bytes": 85150,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/fiesta-fin-de-curso-2018/fin-curso-2018-02.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/10-3.jpg",
+        "category": "images/galeria/fiesta-fin-de-curso-2018",
+        "description": "Fiesta de Fin de Curso 2018 - Foto 2",
+        "bytes": 88773,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/fiesta-fin-de-curso-2018/fin-curso-2018-03.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/8-3.jpg",
+        "category": "images/galeria/fiesta-fin-de-curso-2018",
+        "description": "Fiesta de Fin de Curso 2018 - Foto 3",
+        "bytes": 71610,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/fiesta-fin-de-curso-2018/fin-curso-2018-04.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/7-4.jpg",
+        "category": "images/galeria/fiesta-fin-de-curso-2018",
+        "description": "Fiesta de Fin de Curso 2018 - Foto 4",
+        "bytes": 89929,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/fiesta-fin-de-curso-2018/fin-curso-2018-05.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/5-5.jpg",
+        "category": "images/galeria/fiesta-fin-de-curso-2018",
+        "description": "Fiesta de Fin de Curso 2018 - Foto 5",
+        "bytes": 91730,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/concurso-oratoria-2018/oratoria-2018-01.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/21.jpg",
+        "category": "images/galeria/concurso-oratoria-2018",
+        "description": "Concurso de Oratoria 2018 - Foto 1",
+        "bytes": 96877,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/concurso-oratoria-2018/oratoria-2018-02.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/26.jpg",
+        "category": "images/galeria/concurso-oratoria-2018",
+        "description": "Concurso de Oratoria 2018 - Foto 2",
+        "bytes": 92855,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/concurso-oratoria-2018/oratoria-2018-03.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/16-3.jpg",
+        "category": "images/galeria/concurso-oratoria-2018",
+        "description": "Concurso de Oratoria 2018 - Foto 3",
+        "bytes": 95461,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/concurso-oratoria-2018/oratoria-2018-04.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/12-3.jpg",
+        "category": "images/galeria/concurso-oratoria-2018",
+        "description": "Concurso de Oratoria 2018 - Foto 4",
+        "bytes": 103283,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-01.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/5-6.jpg",
+        "category": "images/galeria/confraternidad-chile-2018",
+        "description": "Confraternidad Chile 2018 - Foto 1",
+        "bytes": 127693,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-02.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/10-4.jpg",
+        "category": "images/galeria/confraternidad-chile-2018",
+        "description": "Confraternidad Chile 2018 - Foto 2",
+        "bytes": 79839,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-03.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/15-3.jpg",
+        "category": "images/galeria/confraternidad-chile-2018",
+        "description": "Confraternidad Chile 2018 - Foto 3",
+        "bytes": 88438,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-04.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/16-4.jpg",
+        "category": "images/galeria/confraternidad-chile-2018",
+        "description": "Confraternidad Chile 2018 - Foto 4",
+        "bytes": 72928,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-05.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/17-2.jpg",
+        "category": "images/galeria/confraternidad-chile-2018",
+        "description": "Confraternidad Chile 2018 - Foto 5",
+        "bytes": 94574,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/blog/comision-directiva-2019-2021.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/1-8.jpg",
+        "category": "images/blog",
+        "description": "Autoridades CNA 2019-2021 junto al Embajador y cuerpo diplomático del Japón",
+        "bytes": 94701,
+        "content_type": "image/jpeg"
+      }
+    ],
+    "wp_media_archive": [
+      {
+        "local_path": "src/assets/images/branding/logo-cna-full.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/logo-cna.png",
+        "category": "images/branding",
+        "description": "Logo CNA versión completa (archivo WP)",
+        "bytes": 5352,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-ppal-1.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/banner-ppal-1.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner principal histórico 1",
+        "bytes": 157589,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-ppal-2.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/banner-ppal-2.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner principal histórico 2",
+        "bytes": 225942,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-ppal-3.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/banner-ppal-3.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner principal histórico 3",
+        "bytes": 121723,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-cna.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/banner-cna.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner sección CNA",
+        "bytes": 56420,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-cursos.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/banner-cursos.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner sección Cursos",
+        "bytes": 172645,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-relaciones-inter.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/banner-relaciones-inter.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner Relaciones Internacionales",
+        "bytes": 130941,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-relaciones-dale.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/banner-relaciones-dale.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner DALE!",
+        "bytes": 101429,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-japones.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/CNA_Pruebas-Banner-CNA_Japones.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner prueba Cursos de Japonés",
+        "bytes": 1118673,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-nihongo.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/CNA_Pruebas-Banner-CNA_Nihongo.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner prueba Nihongo",
+        "bytes": 854698,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/banner-generico.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/banner.png",
+        "category": "images/archivo-wp/banners",
+        "description": "Banner genérico CNA",
+        "bytes": 650318,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/banners/logos-totales.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/logos-totales-scaled.jpg",
+        "category": "images/archivo-wp/banners",
+        "description": "Composición de logos institucionales",
+        "bytes": 402944,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-1.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/relaciones-internacionales-1.jpg",
+        "category": "images/archivo-wp/relaciones-internacionales",
+        "description": "Foto Relaciones Internacionales 1",
+        "bytes": 166190,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-2.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/relaciones-internacionales-2.jpg",
+        "category": "images/archivo-wp/relaciones-internacionales",
+        "description": "Foto Relaciones Internacionales 2",
+        "bytes": 144751,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-3.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/relaciones-internacionales-3.jpg",
+        "category": "images/archivo-wp/relaciones-internacionales",
+        "description": "Foto Relaciones Internacionales 3",
+        "bytes": 103950,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-4.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/relaciones-internacionales-4.jpg",
+        "category": "images/archivo-wp/relaciones-internacionales",
+        "description": "Foto Relaciones Internacionales 4",
+        "bytes": 94272,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-5.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/relaciones-internacionales-5.jpg",
+        "category": "images/archivo-wp/relaciones-internacionales",
+        "description": "Foto Relaciones Internacionales 5",
+        "bytes": 155679,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-6.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/relaciones-internacionales-6.jpg",
+        "category": "images/archivo-wp/relaciones-internacionales",
+        "description": "Foto Relaciones Internacionales 6",
+        "bytes": 80278,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/eventos/oratoria-cna-012.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/02.-ORATORIA-CNA_012-min.jpg",
+        "category": "images/archivo-wp/eventos",
+        "description": "Evento Oratoria CNA",
+        "bytes": 518671,
+        "content_type": "image/jpeg"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/eventos/jdn-2022-posteo.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/JDN2022_Posteo1.png",
+        "category": "images/archivo-wp/eventos",
+        "description": "Posteo JDN 2022",
+        "bytes": 110184,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/eventos/jdn-2021-lanzamiento.png",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/01.-JDN_2021_Lanzamiento.png",
+        "category": "images/archivo-wp/eventos",
+        "description": "Lanzamiento JDN 2021",
+        "bytes": 71118,
+        "content_type": "image/png"
+      },
+      {
+        "local_path": "src/assets/images/archivo-wp/eventos/jdn-2020-web.jpg",
+        "source_url": "https://centronikkei.org.ar/wp-content/uploads/JDN_2020_WEB_72dpi.jpg",
+        "category": "images/archivo-wp/eventos",
+        "description": "Banner JDN 2020",
+        "bytes": 459837,
+        "content_type": "image/jpeg"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "youtube_id": "liHRai5MCe8",
+      "watch_url": "https://www.youtube.com/watch?v=liHRai5MCe8",
+      "embed_url": "https://www.youtube.com/embed/liHRai5MCe8",
+      "section": "home",
+      "title": "XXXV Joven Destacado Nikkei 2020 - Centro Nikkei Argentino",
+      "author": "CentroNikkeiAR",
+      "local_path": "src/assets/videos/joven-destacado-nikkei-2020.mp4",
+      "thumbnail_path": "src/assets/videos/thumbnails/joven-destacado-nikkei-2020.jpg",
+      "bytes": 906305584,
+      "status": "downloaded"
+    },
+    {
+      "youtube_id": "ebEMsaNSUpc",
+      "watch_url": "https://www.youtube.com/watch?v=ebEMsaNSUpc",
+      "embed_url": "https://www.youtube.com/embed/ebEMsaNSUpc",
+      "section": "home",
+      "title": "Día Internacional del Nikkei 2020 - Centro Nikkei Argentino",
+      "author": "CentroNikkeiAR",
+      "local_path": "src/assets/videos/dia-internacional-del-nikkei-2020.mp4",
+      "thumbnail_path": "src/assets/videos/thumbnails/dia-internacional-del-nikkei-2020.jpg",
+      "bytes": 348985085,
+      "status": "downloaded"
+    },
+    {
+      "youtube_id": "EecvkHIyff4",
+      "watch_url": "https://www.youtube.com/watch?v=EecvkHIyff4",
+      "embed_url": "https://www.youtube.com/embed/EecvkHIyff4",
+      "section": "home",
+      "title": "Centro Nikkei Argentino - Actividades 2019",
+      "author": "CentroNikkeiAR",
+      "local_path": "src/assets/videos/actividades-2019.mp4",
+      "thumbnail_path": "src/assets/videos/thumbnails/actividades-2019.jpg",
+      "bytes": 42758587,
+      "status": "downloaded"
+    },
+    {
+      "youtube_id": "cKYogCjisvg",
+      "watch_url": "https://www.youtube.com/watch?v=cKYogCjisvg",
+      "embed_url": "https://www.youtube.com/embed/cKYogCjisvg",
+      "section": "home-en",
+      "title": "Centro Nikkei Argentino - Actividades 2018",
+      "author": "CentroNikkeiAR",
+      "local_path": "src/assets/videos/actividades-2018.mp4",
+      "thumbnail_path": "src/assets/videos/thumbnails/actividades-2018.jpg",
+      "bytes": 55552808,
+      "status": "downloaded"
+    },
+    {
+      "youtube_id": "NBxdH9t3igE",
+      "watch_url": "https://www.youtube.com/watch?v=NBxdH9t3igE",
+      "embed_url": "https://www.youtube.com/embed/NBxdH9t3igE",
+      "section": "home-en",
+      "title": "Centro Nikkei Argentino | #YOSOYNIKKEI",
+      "author": "CentroNikkeiAR",
+      "local_path": "src/assets/videos/yosoynikkei.mp4",
+      "thumbnail_path": "src/assets/videos/thumbnails/yosoynikkei.jpg",
+      "bytes": 33100362,
+      "status": "downloaded"
+    },
+    {
+      "youtube_id": "5oWiSfPfG0I",
+      "watch_url": "https://www.youtube.com/watch?v=5oWiSfPfG0I",
+      "embed_url": "https://www.youtube.com/embed/5oWiSfPfG0I",
+      "section": "dale",
+      "title": "Video Oficial DALE! 2019 - Un Desafío Te Espera",
+      "author": "Intercambio Internacional Dale!",
+      "local_path": "src/assets/videos/dale-intercambio.mp4",
+      "thumbnail_path": "src/assets/videos/thumbnails/dale-intercambio.jpg",
+      "bytes": 85967080,
+      "status": "downloaded"
+    }
+  ],
+  "documents": [
+    {
+      "local_path": "src/assets/docs/bases-jdn-2024.pdf",
+      "source_url": "https://drive.google.com/file/d/1fSmfM6vFTFgM3oMd2yRz30jkJK66n7R3/view",
+      "description": "Bases Joven Destacado Nikkei 2024 (PDF)",
+      "bytes": 720040,
+      "content_type": "application/octet-stream"
+    }
+  ]
+}

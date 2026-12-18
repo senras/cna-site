@@ -1,0 +1,28 @@
+---
+import { formatDateEs } from '../lib/i18n.js';
+
+const { items = [] } = Astro.props;
+---
+
+<aside class="pinned-box" aria-label="Avisos destacados">
+  <h3 class="pinned-box__title">Destacados · Avisos</h3>
+  <ul class="pinned-list">
+    {items.map((item) => (
+      <li>
+        {item.published_at && (
+          <time class="pinned-list__date" datetime={item.published_at}>
+            {formatDateEs(item.published_at)}
+          </time>
+        )}
+        <a href={`/noticias/${item.slug}`} class="pinned-list__link">
+          {item.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div style="margin-top: 1rem;">
+    <a href="/noticias" class="btn btn--primary" style="width: 100%;">
+      Ver todas las publicaciones
+    </a>
+  </div>
+</aside>

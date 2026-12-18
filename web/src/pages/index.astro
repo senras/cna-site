@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroBento from '../components/HeroBento.astro';
+import NewsCard from '../components/NewsCard.astro';
+import PinnedNotices from '../components/PinnedNotices.astro';
+import CourseCard from '../components/CourseCard.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+
+import { getCourses, getHomeData, getNewsList } from '../lib/directus.js';
+
+const [home, newsList, courses] = await Promise.all([
+  getHomeData(),
+  getNewsList({ limit: 6 }),
+  getCourses(),
+]);
+
+const featuredNews = newsList.slice(0, 2);
+const pinnedNews = newsList.filter((n) => n.is_pinned).slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- 1. Hero Bento -->
+  <HeroBento home={home} />
+
+  <!-- 2. Novedades + Caja Lateral "Destacados" -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Actualidad</span>
+          <h2 class="section-title">Novedades y actividades</h2>
+        </div>
+        <a href="/noticias" class="link-arrow">
+          Ver todas las novedades <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="news-showcase">
+        <div class="news-cards-grid">
+          {featuredNews.map((item) => <NewsCard item={item} />)}
+        </div>
+        <PinnedNotices items={pinnedNews.length ? pinnedNews : newsList.slice(0, 3)} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Banda Institucional con trama japonesa Seigaiha -->
+  <section class="section section--navy">
+    <div class="container inst-band">
+      <div>
+        <span class="eyebrow">Identidad Nikkei</span>
+        <h2 class="section-title" style="margin-bottom: 0.9rem;">
+          Puente cultural y generacional entre Japón, las Américas y la Argentina
+        </h2>
+        <p style="color: var(--ink-on-dark-muted); margin-bottom: 1.5rem; max-width: 58ch;">
+          Fundado en 1985, el Centro Nikkei Argentino reúne a descendientes japoneses y amantes de
+          la cultura nipona bajo los valores de honestidad, respeto, responsabilidad, disciplina,
+          solidaridad, gratitud y humildad.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <a href="/cna" class="btn btn--primary">Historia, Misión y Valores</a>
+          <a href="/relaciones-internacionales" class="btn btn--outline-light">
+            Proyección Internacional
+          </a>
+        </div>
+      </div>
+
+      <div class="inst-stats">
+        <div class="stat-tile">
+          <span class="stat-tile__num">1985</span>
+          <span class="stat-tile__label">Año de fundación en Buenos Aires</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile__num">APN · UNICIN</span>
+          <span class="stat-tile__label">Representante oficial de la Argentina</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile__num">1998</span>
+          <span class="stat-tile__label">Distinción Cancillería del Japón</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile__num">2004</span>
+          <span class="stat-tile__label">Reconocimiento H. Senado de la Nación</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Cursos de Cultura Japonesa -->
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Formación abierta a la comunidad</span>
+          <h2 class="section-title">Cursos de idioma y cultura japonesa</h2>
+          <p class="section-lead">
+            Propuestas individuales y grupales dictadas por el CNA, abiertas tanto a descendientes
+            nikkei como al público general.
+          </p>
+        </div>
+        <a href="/cursos" class="link-arrow">
+          Ver detalle de cursos <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="courses-grid">
+        {courses.map((course) => <CourseCard course={course} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Videos Institucionales (lite-youtube) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Archivo Audiovisual</span>
+          <h2 class="section-title">Actividades y encuentros en video</h2>
+        </div>
+        <a href="/galeria" class="link-arrow">
+          Explorar galería fotográfica <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="videos-grid">
+        {home.featured_videos.map((video) => (
+          <VideoEmbed
+            youtubeId={video.youtube_id}
+            title={video.title}
+            posterUrl={video.poster_url}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Membresías Nacionales e Internacionales -->
+  <section class="section section--compact section--paper">
+    <div class="container" style="text-align: center;">
+      <p
+        style="font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 1.35rem;"
+      >
+        Somos miembro de las siguientes instituciones nacionales e internacionales
+      </p>
+      <div class="partners-strip">
+        {home.partners.map((partner) => (
+          <a
+            href={partner.href}
+            class="partner-item"
+            target={partner.href.startsWith('http') ? '_blank' : undefined}
+            rel={partner.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            title={partner.name}
+          >
+            <img src={partner.logo_url} alt={partner.name} loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

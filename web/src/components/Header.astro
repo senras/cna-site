@@ -1,0 +1,167 @@
+---
+const { settings, currentPath = '/' } = Astro.props;
+
+const isCurrent = (href) =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__info">
+      <span>Sede Almagro: {settings.office_hours}</span>
+      <span>·</span>
+      <a href={`mailto:${settings.primary_email}`}>{settings.primary_email}</a>
+    </div>
+    <div class="topbar__actions">
+      <a href={settings.whatsapp_url} target="_blank" rel="noopener noreferrer">
+        WhatsApp: {settings.whatsapp_number}
+      </a>
+      <span class="lang-pill" title="Idioma actual: Español (EN / JA próximamente)">ES</span>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="brand" aria-label={settings.site_name}>
+      <img
+        src={settings.logo_url}
+        alt={settings.site_name}
+        class="brand__logo"
+        width="178"
+        height="44"
+      />
+      {settings.japanese_subtitle && (
+        <span class="brand__jp" lang="ja">{settings.japanese_subtitle}</span>
+      )}
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="/" class="nav-link" aria-current={isCurrent('/') ? 'page' : undefined}>Inicio</a>
+        </li>
+
+        <li class="nav-item" data-open="false">
+          <button
+            type="button"
+            class="nav-dropdown-btn"
+            data-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Institucional <span aria-hidden="true">▾</span>
+          </button>
+          <ul class="nav-submenu">
+            <li><a href="/cna">¿Qué es el CNA?</a></li>
+            <li><a href="/comision-directiva">Comisión Directiva</a></li>
+            <li><a href="/relaciones-internacionales">Relaciones Internacionales</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a
+            href="/cursos"
+            class="nav-link"
+            aria-current={isCurrent('/cursos') ? 'page' : undefined}
+          >
+            Cursos
+          </a>
+        </li>
+
+        <li class="nav-item" data-open="false">
+          <button
+            type="button"
+            class="nav-dropdown-btn"
+            data-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Programas <span aria-hidden="true">▾</span>
+          </button>
+          <ul class="nav-submenu">
+            <li><a href="/joven-destacado-nikkei">Joven Destacado Nikkei (JDN)</a></li>
+            <li><a href="/confra">CONFRA · Deporte Nikkei</a></li>
+            <li><a href="/dale">DALE! · Intercambio Juvenil</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a
+            href="/galeria"
+            class="nav-link"
+            aria-current={isCurrent('/galeria') ? 'page' : undefined}
+          >
+            Galería
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            href="/noticias"
+            class="nav-link nav-link--highlight"
+            aria-current={isCurrent('/noticias') ? 'page' : undefined}
+          >
+            Novedades
+          </a>
+        </li>
+      </ul>
+
+      <a href="/contacto" class="btn btn--primary" style="margin-left: 0.5rem; padding: 0.52rem 1rem;">
+        Contacto
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      id="mobile-nav-open"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <span aria-hidden="true">☰</span> Menú
+    </button>
+  </div>
+</header>
+
+<dialog id="mobile-drawer" class="mobile-drawer" aria-label="Menú de navegación">
+  <div class="mobile-drawer__inner">
+    <div class="mobile-drawer__head">
+      <strong style="color: var(--cna-navy); font-family: var(--font-display);">
+        {settings.site_name}
+      </strong>
+      <button type="button" id="mobile-nav-close" class="btn btn--outline" style="padding: 0.35rem 0.7rem;">
+        Cerrar ✕
+      </button>
+    </div>
+
+    <ul class="mobile-nav">
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/noticias" style="color: var(--cna-red);">Novedades y Actividades</a></li>
+      <li class="mobile-nav__group-label">Institucional</li>
+      <li><a href="/cna">¿Qué es el CNA?</a></li>
+      <li><a href="/comision-directiva">Comisión Directiva</a></li>
+      <li><a href="/relaciones-internacionales">Relaciones Internacionales</a></li>
+      <li class="mobile-nav__group-label">Formación y Programas</li>
+      <li><a href="/cursos">Cursos de Cultura Japonesa</a></li>
+      <li><a href="/joven-destacado-nikkei">Joven Destacado Nikkei (JDN)</a></li>
+      <li><a href="/confra">CONFRA</a></li>
+      <li><a href="/dale">DALE! Intercambio</a></li>
+      <li class="mobile-nav__group-label">Comunidad</li>
+      <li><a href="/galeria">Galería Fotográfica</a></li>
+      <li><a href="/contacto">Contacto y Sede</a></li>
+    </ul>
+
+    <div style="margin-top: auto; padding-top: 1rem;">
+      <a
+        href={settings.whatsapp_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--whatsapp"
+        style="width: 100%;"
+      >
+        Consultar por WhatsApp
+      </a>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,108 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cna_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cna_db_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cna_local_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-cna_directus}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - cna_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cna_db_user} -d ${POSTGRES_DB:-cna_directus}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  directus:
+    image: directus/directus:11
+    container_name: cna_directus
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      # Expuesto únicamente en loopback local (en producción se accede vía Caddy HTTPS)
+      - "127.0.0.1:8055:8055"
+    environment:
+      KEY: ${DIRECTUS_KEY:-cna-local-dev-key-change-in-prod}
+      SECRET: ${DIRECTUS_SECRET:-cna-local-dev-secret-change-in-prod}
+      DB_CLIENT: pg
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ${POSTGRES_DB:-cna_directus}
+      DB_USER: ${POSTGRES_USER:-cna_db_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-cna_local_dev_pass}
+      ADMIN_EMAIL: ${DIRECTUS_ADMIN_EMAIL:-admin@centronikkei.org.ar}
+      ADMIN_PASSWORD: ${DIRECTUS_ADMIN_PASSWORD:-admin1234}
+      PUBLIC_URL: ${PUBLIC_DIRECTUS_URL:-http://localhost:8055}
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: ${PUBLIC_SITE_URL:-http://localhost:4321}
+      ASSETS_TRANSFORM_IMAGE_MAX_DIMENSION: 3000
+      WEBSOCKETS_ENABLED: "false"
+    volumes:
+      - directus_uploads:/directus/uploads
+      - directus_extensions:/directus/extensions
+    networks:
+      - cna_internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8055/server/ping || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  astro:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: cna_astro
+    restart: unless-stopped
+    depends_on:
+      directus:
+        condition: service_healthy
+    ports:
+      # Expuesto en loopback local para inspección directa; Caddy sirve 80/443 al exterior
+      - "127.0.0.1:4321:4321"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4321
+      NODE_ENV: production
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:4321}
+      PUBLIC_DIRECTUS_URL: ${PUBLIC_DIRECTUS_URL:-http://localhost:8055}
+      DIRECTUS_INTERNAL_URL: ${DIRECTUS_INTERNAL_URL:-http://directus:8055}
+    networks:
+      - cna_internal
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: cna_caddy
+    restart: unless-stopped
+    depends_on:
+      - astro
+      - directus
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-localhost}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:-admin.localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - cna_internal
+
+networks:
+  cna_internal:
+    driver: bridge
+
+volumes:
+  pg_data:
+  directus_uploads:
+  directus_extensions:
+  caddy_data:
+  caddy_config:

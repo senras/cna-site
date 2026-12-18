@@ -1,0 +1,10 @@
+---
+const {
+  message = 'Información histórica migrada del portal anterior. Esta sección está preparada para actualizarse desde el panel de administración (Directus).',
+} = Astro.props;
+---
+
+<div class="placeholder-notice" role="note">
+  <strong aria-hidden="true">ℹ</strong>
+  <span>{message}</span>
+</div>

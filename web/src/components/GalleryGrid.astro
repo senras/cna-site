@@ -1,0 +1,19 @@
+---
+const { group = 'default', photos = [] } = Astro.props;
+---
+
+<div class="gallery-thumbs">
+  {photos.map((photo, idx) => (
+    <button
+      type="button"
+      class="gallery-thumb-btn"
+      data-lightbox-item
+      data-group={group}
+      data-full-src={photo.src}
+      data-caption={photo.caption || `Fotografía ${idx + 1}`}
+      aria-label={`Ampliar imagen: ${photo.caption || `Fotografía ${idx + 1}`}`}
+    >
+      <img src={photo.src} alt={photo.caption || `Fotografía ${idx + 1}`} loading="lazy" />
+    </button>
+  ))}
+</div>

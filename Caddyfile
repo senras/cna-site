@@ -1,0 +1,50 @@
+# Caddyfile — Centro Nikkei Argentino
+# Gestiona HTTPS automático (Let's Encrypt) en producción para SITE_DOMAIN y ADMIN_DOMAIN.
+
+(security_headers) {
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+# Redirección www -> dominio canónico (solo aplica cuando SITE_DOMAIN no es localhost)
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+# Sitio Público (Astro SSR)
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	import security_headers
+
+	# Redirecciones desde URLs heredadas del WordPress anterior
+	redir /2021/06/17/comision-directiva* /comision-directiva permanent
+	redir /2019/02/13/hola-mundo* / permanent
+
+	# Redirección temporal de rutas multiidioma antiguas hasta habilitar Fase 3
+	@legacy_i18n path /en/* /ja/* /pt/*
+	redir @legacy_i18n / temporary
+
+	# Caché de assets estáticos compilados por Astro y medios cacheados
+	@static path /_astro/* /media/* /favicon*
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	@proxied_media path /directus-assets/*
+	header @proxied_media Cache-Control "public, max-age=604800"
+
+	reverse_proxy astro:4321
+}
+
+# Panel de Administración y API de Medios (Directus)
+{$ADMIN_DOMAIN} {
+	encode zstd gzip
+	import security_headers
+
+	@directus_assets path /assets/*
+	header @directus_assets Cache-Control "public, max-age=604800"
+
+	reverse_proxy directus:8055
+}

@@ -1,0 +1,43 @@
+---
+const { home } = Astro.props;
+---
+
+<section class="hero-bento" aria-label="Presentación institucional">
+  <div class="container hero-bento__grid">
+    <article class="hero-main">
+      <img
+        src={home.hero_image_url}
+        alt="Centro Nikkei Argentino"
+        class="hero-main__img"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero-main__content">
+        <span class="badge badge--solid-red">{home.hero_badge}</span>
+        <h1 class="hero-main__title">{home.hero_title}</h1>
+        <p class="hero-main__subtitle">{home.hero_subtitle}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <a href={home.hero_cta_url} class="btn btn--primary">
+            {home.hero_cta_label} →
+          </a>
+          <a href="/cna" class="btn btn--outline-light">
+            Conocer el CNA
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div class="hero-pillars" aria-label="Accesos rápidos a áreas principales">
+      {home.pillars.map((pillar) => (
+        <a href={pillar.href} class="pillar-card">
+          <div>
+            <span class="pillar-card__kicker">{pillar.kicker}</span>
+            <h2 class="pillar-card__title">{pillar.title}</h2>
+            <p class="pillar-card__desc">{pillar.description}</p>
+          </div>
+          <span class="pillar-card__arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

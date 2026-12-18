@@ -1,0 +1,260 @@
+/* === Contenedores y Ritmo Editorial === */
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  width: min(100% - (var(--gutter) * 2), var(--container-narrow));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-py);
+}
+
+.section--compact {
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section--paper {
+  background-color: var(--surface-paper);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.section--navy {
+  background-color: var(--cna-navy);
+  background-image: var(--pattern-seigaiha);
+  color: var(--ink-on-dark);
+}
+
+/* === Tipografía y Encabezados de Sección === */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--cna-navy);
+}
+
+.section--navy h1,
+.section--navy h2,
+.section--navy h3 {
+  color: var(--ink-on-dark);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cna-red);
+  margin-bottom: 0.625rem;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--cna-red);
+}
+
+.section--navy .eyebrow {
+  color: #ffb3b6;
+}
+
+.section--navy .eyebrow::before {
+  background-color: var(--cna-sky);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.125rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.section-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.section-lead {
+  font-size: var(--text-lg);
+  color: var(--ink-secondary);
+  max-width: 65ch;
+  margin-top: 0.5rem;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--cna-blue);
+  transition: color var(--transition-fast), gap var(--transition-fast);
+}
+
+.link-arrow:hover {
+  color: var(--cna-red);
+  gap: 0.6rem;
+}
+
+/* === Botones === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn--primary {
+  background-color: var(--cna-red);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: var(--cna-red-hover);
+}
+
+.btn--navy {
+  background-color: var(--cna-navy);
+  color: #ffffff;
+}
+
+.btn--navy:hover {
+  background-color: var(--cna-navy-dark);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--border-strong);
+  color: var(--cna-navy);
+}
+
+.btn--outline:hover {
+  border-color: var(--cna-navy);
+  background-color: var(--cna-sky-soft);
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.btn--outline-light:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn--whatsapp {
+  background-color: #157a46;
+  color: #ffffff;
+}
+
+.btn--whatsapp:hover {
+  background-color: #0f5e35;
+}
+
+/* === Badges === */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+}
+
+.badge--red {
+  background-color: var(--cna-red-soft);
+  color: var(--cna-red);
+}
+
+.badge--blue {
+  background-color: var(--cna-sky-soft);
+  color: var(--cna-blue);
+}
+
+.badge--solid-red {
+  background-color: var(--cna-red);
+  color: #ffffff;
+}
+
+/* === Prose para páginas institucionales y artículos === */
+.prose p + p {
+  margin-top: 1.15rem;
+}
+
+.prose h2 {
+  font-size: var(--text-xl);
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose h3 {
+  font-size: var(--text-lg);
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose ul {
+  margin-top: 0.85rem;
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+.prose a {
+  color: var(--cna-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: var(--cna-red);
+}
+
+/* === Accesibilidad === */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  background: var(--cna-red);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}

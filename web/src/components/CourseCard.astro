@@ -1,0 +1,15 @@
+---
+const { course } = Astro.props;
+---
+
+<article class="course-card">
+  <div class="course-card__icon" aria-hidden="true" lang="ja">
+    {course.symbol || '文'}
+  </div>
+  <h3 class="course-card__title">{course.title}</h3>
+  <p class="course-card__levels">{course.levels}</p>
+  <p class="course-card__desc">{course.summary}</p>
+  <div class="course-card__meta">
+    <strong>{course.modality}</strong> · {course.schedule}
+  </div>
+</article>

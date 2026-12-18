@@ -1,0 +1,57 @@
+:root {
+  /* === Paleta Institucional CNA === */
+  --cna-navy: #0b386b;
+  --cna-navy-dark: #07264a;
+  --cna-blue: #1b6ca8;
+  --cna-sky: #3995e5;
+  --cna-sky-soft: #eaf4fc;
+
+  /* === Acento Rojo Nikkei === */
+  --cna-red: #c81e25;
+  --cna-red-hover: #a6161c;
+  --cna-red-soft: #fdf0f0;
+
+  /* === Superficies (Inspiración papel washi) === */
+  --surface-white: #ffffff;
+  --surface-paper: #f7f6f2;
+  --surface-muted: #efede7;
+
+  /* === Tintas y Bordes === */
+  --ink-primary: #141920;
+  --ink-secondary: #4a5565;
+  --ink-muted: #6b7688;
+  --ink-on-dark: #f8fafc;
+  --ink-on-dark-muted: rgba(248, 250, 252, 0.78);
+  --border-hairline: rgba(11, 56, 107, 0.14);
+  --border-strong: rgba(11, 56, 107, 0.28);
+
+  /* === Tipografía === */
+  --font-display: 'Plus Jakarta Sans', 'Open Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Open Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: clamp(1.25rem, 1.9vw, 1.55rem);
+  --text-2xl: clamp(1.65rem, 2.8vw, 2.25rem);
+  --text-3xl: clamp(2rem, 3.8vw, 2.85rem);
+
+  /* === Espaciado y Layout === */
+  --container-max: 1200px;
+  --container-narrow: 780px;
+  --gutter: clamp(1.125rem, 3vw, 2rem);
+  --section-py: clamp(3.25rem, 6vw, 5.25rem);
+
+  /* === Radios, Sombras y Transiciones === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 12px rgba(11, 56, 107, 0.06);
+  --shadow-hover: 0 12px 28px rgba(11, 56, 107, 0.13);
+  --transition-fast: 180ms ease;
+
+  /* === Trama geométrica japonesa Seigaiha sutil === */
+  --pattern-seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1'%3E%3Ccircle cx='28' cy='28' r='24'/%3E%3Ccircle cx='28' cy='28' r='16'/%3E%3Ccircle cx='28' cy='28' r='8'/%3E%3Ccircle cx='0' cy='28' r='24'/%3E%3Ccircle cx='0' cy='28' r='16'/%3E%3Ccircle cx='56' cy='28' r='24'/%3E%3Ccircle cx='56' cy='28' r='16'/%3E%3C/g%3E%3C/svg%3E");
+}

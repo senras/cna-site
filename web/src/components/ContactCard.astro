@@ -1,0 +1,23 @@
+---
+const { item } = Astro.props;
+---
+
+<article class="contact-card">
+  <h3 style="font-size: 1.08rem; margin-bottom: 0.25rem;">{item.area_name}</h3>
+  <p style="font-size: var(--text-sm); color: var(--ink-secondary);">{item.description}</p>
+  <div class="contact-card__actions">
+    <code class="contact-email-code">{item.email}</code>
+    <a href={`mailto:${item.email}`} class="btn btn--navy" style="padding: 0.42rem 0.85rem;">
+      Enviar correo
+    </a>
+    <button
+      type="button"
+      class="btn btn--outline"
+      style="padding: 0.42rem 0.85rem;"
+      data-copy-email={item.email}
+      data-label="Copiar"
+    >
+      Copiar
+    </button>
+  </div>
+</article>

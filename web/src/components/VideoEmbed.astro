@@ -1,0 +1,23 @@
+---
+const { youtubeId, title, posterUrl } = Astro.props;
+const poster = posterUrl || `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+---
+
+<figure class="video-card">
+  <div
+    class="lite-yt"
+    data-lite-yt={youtubeId}
+    data-title={title}
+    role="button"
+    tabindex="0"
+    aria-label={`Reproducir video: ${title}`}
+  >
+    <img src={poster} alt={title} loading="lazy" />
+    <span class="lite-yt__btn" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z"></path>
+      </svg>
+    </span>
+  </div>
+  <figcaption class="video-card__caption">{title}</figcaption>
+</figure>

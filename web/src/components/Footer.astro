@@ -1,0 +1,94 @@
+---
+const { settings } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+        <img
+          src={settings.isotipo_url}
+          alt=""
+          width="38"
+          height="38"
+          style="border-radius: 4px; background: #fff; padding: 3px;"
+        />
+        <div>
+          <strong style="color: #fff; font-family: var(--font-display); display: block;">
+            {settings.site_name}
+          </strong>
+          {settings.japanese_subtitle && (
+            <span style="font-size: 0.72rem; letter-spacing: 0.12em;" lang="ja">
+              {settings.japanese_subtitle}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <p style="font-size: var(--text-sm); margin-bottom: 0.45rem;">{settings.address}</p>
+      <p style="font-size: var(--text-sm); margin-bottom: 0.35rem;">
+        Tel./Fax: <a href={settings.phone_href || `tel:${settings.phone}`}>{settings.phone}</a>
+      </p>
+      <p style="font-size: var(--text-sm);">
+        E-mail: <a href={`mailto:${settings.primary_email}`}>{settings.primary_email}</a>
+      </p>
+
+      <div class="social-row" aria-label="Redes sociales del CNA">
+        {settings.facebook_url && (
+          <a class="social-pill" href={settings.facebook_url} target="_blank" rel="noopener noreferrer">
+            Facebook
+          </a>
+        )}
+        {settings.instagram_url && (
+          <a class="social-pill" href={settings.instagram_url} target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+        )}
+        {settings.twitter_url && (
+          <a class="social-pill" href={settings.twitter_url} target="_blank" rel="noopener noreferrer">
+            X / Twitter
+          </a>
+        )}
+      </div>
+    </div>
+
+    <div>
+      <h2 class="site-footer__title">Días y horarios de atención</h2>
+      <p style="font-size: var(--text-sm); margin-bottom: 1.15rem;">
+        Atención en Sede:<br />
+        <strong style="color: #fff;">{settings.office_hours}</strong>
+      </p>
+      <a
+        href={settings.whatsapp_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--whatsapp"
+      >
+        Escribir por WhatsApp
+      </a>
+    </div>
+
+    <div>
+      <h2 class="site-footer__title">Secciones</h2>
+      <ul class="footer-links">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/noticias">Novedades</a></li>
+        <li><a href="/cna">¿Qué es el CNA?</a></li>
+        <li><a href="/cursos">Cursos</a></li>
+        <li><a href="/comision-directiva">Comisión Directiva</a></li>
+        <li><a href="/joven-destacado-nikkei">Premio JDN</a></li>
+        <li><a href="/relaciones-internacionales">Rel. Internacionales</a></li>
+        <li><a href="/confra">CONFRA</a></li>
+        <li><a href="/galeria">Galería</a></li>
+        <li><a href="/dale">DALE!</a></li>
+        <li><a href="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__legal">
+    <span>© {currentYear} {settings.site_name}. Todos los derechos reservados.</span>
+    <span>Fundado en 1985 · Buenos Aires, Argentina</span>
+  </div>
+</footer>
