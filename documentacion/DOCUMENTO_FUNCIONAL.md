@@ -111,7 +111,7 @@ centronikkei.org.ar/
 - **Versión Desktop:**
   - Logotipo a la izquierda con enlace a Inicio (`/`).
   - Menú principal horizontal con 6 ítems de primer nivel: `¿QUIÉNES SOMOS?` (desplegable de 3 subítems), `CURSOS`, `CONFRA`, `JDN`, `DALE!`, `CONTACTO`.
-  - Selector de idioma (`#pll_switcher`) con opciones Español, English, 日本語, Português.
+  - Selector de idioma (`#pll_switcher`) con opciones Español, English, 日本語.
   - Línea decorativa inferior con acento rojo/azul.
 - **Versión Mobile:**
   - Botón hamburguesa con menú lateral desplegable (*offcanvas*).
