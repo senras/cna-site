@@ -7,6 +7,14 @@ Sitio institucional y portal de novedades del **Centro Nikkei Argentino (CNA)** 
 - **Contenidos versionados en Git:** Archivos Markdown (`web/src/content/news/*.md`) y JSON (`web/src/content/*`) con medios estáticos en `web/public/media/`.
 - **Servidor Web / Hosting:** Archivos estáticos (`web/dist/`) servidos directamente por **Caddy 2** ([Caddyfile](Caddyfile)) en el VPS o gratis en **Cloudflare Pages**.
 
+## Documentación del Proyecto
+
+Toda la documentación de relevamiento, diseño y arquitectura se encuentra en [`documentacion/`](documentacion/):
+
+- [DOCUMENTO_FUNCIONAL.md](documentacion/DOCUMENTO_FUNCIONAL.md) — Relevamiento funcional e inventario completo del sitio anterior (`centronikkei.org.ar`).
+- [sistema_diseno_wireframes.md](documentacion/sistema_diseno_wireframes.md) — Principios de diseño "Nikkei Contemporáneo", tokens CSS, componentes y wireframes.
+- [plan_arquitectura.md](documentacion/plan_arquitectura.md) — Documento original de arquitectura y checklist de migración de dominio.
+
 ---
 
 ## Estructura de Contenidos
