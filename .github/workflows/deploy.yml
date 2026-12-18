@@ -34,7 +34,6 @@ jobs:
       # Se activa automáticamente al configurar los Secrets en GitHub:
       #   VPS_SSH_HOST, VPS_SSH_USER, VPS_SSH_KEY y opcionalmente VPS_SSH_PORT / VPS_TARGET_DIR.
       - name: Sincronizar archivos estáticos al VPS (si VPS_SSH_HOST está configurado)
-        if: ${{ secrets.VPS_SSH_HOST != '' }}
         env:
           SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
           SSH_USER: ${{ secrets.VPS_SSH_USER }}
@@ -42,6 +41,10 @@ jobs:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           TARGET_DIR: ${{ secrets.VPS_TARGET_DIR || '/srv/cna-site' }}
         run: |
+          if [ -z "$SSH_HOST" ]; then
+            echo "VPS_SSH_HOST no está configurado; omitiendo sincronización por SSH."
+            exit 0
+          fi
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
