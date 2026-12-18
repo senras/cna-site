@@ -6,7 +6,7 @@ import PinnedNotices from '../components/PinnedNotices.astro';
 import CourseCard from '../components/CourseCard.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
 
-import { getCourses, getHomeData, getNewsList } from '../lib/directus.js';
+import { getCourses, getHomeData, getNewsList } from '../lib/content.js';
 
 const [home, newsList, courses] = await Promise.all([
   getHomeData(),

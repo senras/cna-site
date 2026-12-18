@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getNewsList } from '../../lib/content.js';
+import { formatDateEs } from '../../lib/i18n.js';
+
+export async function getStaticPaths() {
+  const allNews = await getNewsList({ limit: 500 });
+  return allNews.map((article) => ({
+    params: { slug: article.slug },
+    props: {
+      article,
+      relatedNews: allNews.filter((n) => n.slug !== article.slug).slice(0, 3),
+    },
+  }));
+}
+
+const { article, relatedNews } = Astro.props;
+const { Content } = await render(article.entry);
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.excerpt || article.title}
+  ogImage={article.cover_image_url}
+>
+  <header class="page-hero">
+    <div class="container container--narrow">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span>{' '}
+        <a href="/noticias">Novedades</a> <span aria-hidden="true">/</span>{' '}
+        <span>{article.category_name}</span>
+      </nav>
+
+      <div class="article-meta">
+        <span class="badge badge--blue">{article.category_name}</span>
+        {article.published_at && (
+          <time datetime={article.published_at}>{formatDateEs(article.published_at)}</time>
+        )}
+      </div>
+
+      <h1 class="article-title">{article.title}</h1>
+      {article.excerpt && <p class="article-lead">{article.excerpt}</p>}
+    </div>
+  </header>
+
+  <article class="section section--compact">
+    <div class="container container--narrow">
+      {article.cover_image_url && (
+        <figure class="article-cover">
+          <img src={article.cover_image_url} alt={article.title} />
+        </figure>
+      )}
+
+      <div class="prose article-body">
+        <Content />
+      </div>
+
+      <div class="article-footer">
+        <a href="/noticias" class="btn btn--outline">
+          <span aria-hidden="true">←</span> Volver a Novedades
+        </a>
+      </div>
+    </div>
+  </article>
+
+  {relatedNews.length > 0 && (
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Seguir leyendo</span>
+            <h2 class="section-title">Otras novedades recientes</h2>
+          </div>
+          <a href="/noticias" class="link-arrow">
+            Ver todas <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="news-grid-3">
+          {relatedNews.map((item) => <NewsCard item={item} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,68 @@
+{
+  "hero_badge": "INSTITUCIONAL · DESDE 1985",
+  "hero_image_url": "/media/images/archivo-wp/banners/banner-ppal-1.jpg",
+  "hero_title": "Integrando las raíces nikkei y la cultura japonesa con la sociedad argentina",
+  "hero_subtitle": "Asociación civil sin fines de lucro abierta a toda la comunidad: formación cultural, liderazgo juvenil, deporte panamericano y difusión de novedades.",
+  "hero_cta_label": "Ver novedades y actividades",
+  "hero_cta_url": "/noticias",
+  "pillars": [
+    {
+      "kicker": "Formación y Cultura",
+      "title": "Cursos de Cultura Japonesa",
+      "description": "Idioma Japonés, Manga, Sumi-e, Shodo, Origami y Español.",
+      "href": "/cursos"
+    },
+    {
+      "kicker": "Reconocimiento Anual",
+      "title": "Joven Destacado Nikkei (JDN)",
+      "description": "XXXIX edición · Galardón al aporte en la sociedad argentina.",
+      "href": "/joven-destacado-nikkei"
+    },
+    {
+      "kicker": "Liderazgo Juvenil",
+      "title": "Intercambio DALE!",
+      "description": "Espacio vivencial internacional para jóvenes de 18 a 35 años.",
+      "href": "/dale"
+    },
+    {
+      "kicker": "Deporte Panamericano",
+      "title": "CONFRA Argentina",
+      "description": "Confraternidad Deportiva Internacional Nikkei y delegación nacional.",
+      "href": "/confra"
+    }
+  ],
+  "featured_videos": [
+    {
+      "youtube_id": "liHRai5MCe8",
+      "title": "Premios Jóvenes Destacados Nikkei",
+      "poster_url": "/media/videos/thumbnails/joven-destacado-nikkei-2020.jpg"
+    },
+    {
+      "youtube_id": "ebEMsaNSUpc",
+      "title": "Día Internacional del Nikkei",
+      "poster_url": "/media/videos/thumbnails/dia-internacional-del-nikkei-2020.jpg"
+    },
+    {
+      "youtube_id": "EecvkHIyff4",
+      "title": "Actividades Institucionales CNA",
+      "poster_url": "/media/videos/thumbnails/actividades-2019.jpg"
+    }
+  ],
+  "partners": [
+    {
+      "name": "FANA — Federación de Asociaciones Nikkei en la Argentina",
+      "logo_url": "/media/images/home/logo-fana.jpg",
+      "href": "http://fana.org.ar/"
+    },
+    {
+      "name": "UNICIN — Unión Internacional de Clubes e Instituciones Nikkei",
+      "logo_url": "/media/images/home/logo-unicin.jpg",
+      "href": "/relaciones-internacionales"
+    },
+    {
+      "name": "APN — Asociación Panamericana Nikkei",
+      "logo_url": "/media/images/home/logo-apn.jpg",
+      "href": "http://apnorg.atwebpages.com/index.html"
+    }
+  ]
+}

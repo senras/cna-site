@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "area_key": "administracion",
+      "area_name": "Administración y Cursos",
+      "email": "info@centronikkei.org.ar",
+      "description": "Consultas generales, turnos de atención en sede e información sobre cursos."
+    },
+    {
+      "area_key": "jdn",
+      "area_name": "Premio Joven Destacado Nikkei (JDN)",
+      "email": "jdn@centronikkei.org.ar",
+      "description": "Consultas sobre bases, jurado y postulación anual de candidatos."
+    },
+    {
+      "area_key": "dale",
+      "area_name": "Intercambio Juvenil DALE!",
+      "email": "interdale@centronikkei.org.ar",
+      "description": "Programa internacional de liderazgo vivencial para jóvenes de 18 a 35 años."
+    },
+    {
+      "area_key": "internacionales",
+      "area_name": "Relaciones Internacionales y COPANI",
+      "email": "copani@centronikkei.org.ar",
+      "description": "Vinculación con APN, COPANI e intercambios panamericanos."
+    }
+  ]
+}

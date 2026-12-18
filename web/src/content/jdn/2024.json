@@ -1,0 +1,20 @@
+{
+  "year": 2024,
+  "edition_roman": "XXXIX",
+  "is_current": true,
+  "title": "XXXIX Joven Destacado Nikkei",
+  "description": "Reconocimiento anual del Centro Nikkei Argentino en las áreas de Arte y Cultura, Deportes, Emprendedores y Profesionales.",
+  "registration_url": "https://forms.gle/d12bmPpPbEw7Upyq6",
+  "contact_email": "jdn@centronikkei.org.ar",
+  "banner_image_url": "/media/images/jdn/jdn-2024-membrete.png",
+  "bases_pdf_url": "/media/docs/bases-jdn-2024.pdf",
+  "laureates": [
+    { "area": "Área Deportes", "name": "Julio José Ichiki (Destacado 2023)" },
+    { "area": "Área Deportes", "name": "Leandro Yamamoto (Destacado 2023)" },
+    { "area": "Área Deportes", "name": "Ignacio Fushimi (Destacado 2023)" },
+    { "area": "Área Profesionales", "name": "Kyoshi Fortuna (Destacado 2023)" },
+    { "area": "Área Emprendedores", "name": "Adrián Pablo Asato (Destacado 2023)" },
+    { "area": "Área Emprendedores", "name": "Tayaki Brothers (Destacado 2023)" },
+    { "area": "Mención Especial", "name": "Tomás Santillán (Destacado 2023)" }
+  ]
+}

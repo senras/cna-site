@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "slug": "institucional", "name": "Institucional" },
+    { "slug": "cursos", "name": "Cursos y Cultura" },
+    { "slug": "jdn", "name": "Joven Destacado Nikkei" },
+    { "slug": "confra", "name": "CONFRA" },
+    { "slug": "dale", "name": "DALE!" }
+  ]
+}

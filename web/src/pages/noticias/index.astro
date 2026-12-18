@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getNewsCategories, getNewsList } from '../../lib/content.js';
+
+const [categories, newsList] = await Promise.all([
+  getNewsCategories(),
+  getNewsList({ limit: 100 }),
+]);
+---
+
+<BaseLayout
+  title="Novedades y Actividades"
+  description="Noticias institucionales, convocatorias, aperturas de cursos y crónicas de actividades del Centro Nikkei Argentino."
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>Novedades</span>
+      </nav>
+      <span class="eyebrow">Actualidad CNA</span>
+      <h1 class="section-title">Novedades y actividades</h1>
+      <p class="section-lead">
+        Comunicados oficiales, apertura de cursos, convocatorias anuales y actividades culturales
+        del Centro Nikkei Argentino.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      {categories.length > 0 && (
+        <div class="filter-pills" role="toolbar" aria-label="Filtrar novedades por categoría">
+          <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
+            Todas ({newsList.length})
+          </button>
+          {categories.map((cat) => {
+            const count = newsList.filter((n) => n.category_slug === cat.slug).length;
+            return (
+              <button
+                type="button"
+                class="filter-pill"
+                data-filter={cat.slug}
+                aria-pressed="false"
+              >
+                {cat.name} ({count})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div class="news-grid-3" id="news-catalog">
+        {newsList.map((item) => (
+          <div data-category={item.category_slug}>
+            <NewsCard item={item} />
+          </div>
+        ))}
+      </div>
+
+      <p id="news-empty-msg" hidden style="color: var(--ink-secondary); padding-block: 2rem;">
+        No hay novedades publicadas en esta categoría por el momento.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll('[data-filter]');
+  const items = document.querySelectorAll('#news-catalog > [data-category]');
+  const emptyMsg = document.getElementById('news-empty-msg');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-filter');
+
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      let visibleCount = 0;
+      items.forEach((el) => {
+        const match = target === 'all' || el.getAttribute('data-category') === target;
+        (el as HTMLElement).hidden = !match;
+        if (match) visibleCount++;
+      });
+
+      if (emptyMsg) {
+        emptyMsg.hidden = visibleCount > 0;
+      }
+    });
+  });
+</script>

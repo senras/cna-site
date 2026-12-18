@@ -1,0 +1,17 @@
+{
+  "site_name": "Centro Nikkei Argentino",
+  "japanese_subtitle": "アルゼンチン日系センター",
+  "address": "Bulnes 841 (C1176ABO), Almagro, Buenos Aires, Argentina",
+  "office_hours": "Martes, Jueves y Sábados de 10:00 a 19:00 hs (con turno)",
+  "phone": "+54 11 4862-7774",
+  "phone_href": "tel:+541148627774",
+  "primary_email": "info@centronikkei.org.ar",
+  "whatsapp_number": "+54 9 11 2287-3437",
+  "whatsapp_url": "https://api.whatsapp.com/send?phone=+5491122873437",
+  "facebook_url": "https://www.facebook.com/CentroNikkeiAR",
+  "instagram_url": "https://www.instagram.com/centro_nikkei_argentino",
+  "twitter_url": "https://twitter.com/centronikkeiar",
+  "maps_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13137.112431735628!2d-58.43587482014699!3d-34.59712840636225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcca620cc09209%3A0xa944604301cbdd85!2sBulnes+841%2C+C1176ABO+CABA!5e0!3m2!1ses-419!2sar!4v1550854630291",
+  "logo_url": "/media/images/branding/logo-cna-web.png",
+  "isotipo_url": "/media/images/branding/cna-fav.png"
+}

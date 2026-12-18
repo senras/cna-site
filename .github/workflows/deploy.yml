@@ -1,0 +1,50 @@
+name: Build y Deploy Sitio Estático CNA
+
+on:
+  push:
+    branches:
+      - main
+      - branch-pages-cms
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    name: Compilar Astro Estático
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Instalar dependencias del frontend
+        working-directory: web
+        run: npm ci
+
+      - name: Compilar sitio estático (web/dist)
+        working-directory: web
+        run: npm run build
+
+      # Despliegue automático opcional por SSH/rsync al VPS con Caddy.
+      # Se activa automáticamente al configurar los Secrets en GitHub:
+      #   VPS_SSH_HOST, VPS_SSH_USER, VPS_SSH_KEY y opcionalmente VPS_SSH_PORT / VPS_TARGET_DIR.
+      - name: Sincronizar archivos estáticos al VPS (si VPS_SSH_HOST está configurado)
+        if: ${{ secrets.VPS_SSH_HOST != '' }}
+        env:
+          SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
+          SSH_USER: ${{ secrets.VPS_SSH_USER }}
+          SSH_PORT: ${{ secrets.VPS_SSH_PORT || '22' }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          TARGET_DIR: ${{ secrets.VPS_TARGET_DIR || '/srv/cna-site' }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy -p $SSH_PORT" web/dist/ "$SSH_USER@$SSH_HOST:$TARGET_DIR/"

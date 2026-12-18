@@ -1,5 +1,6 @@
-# Caddyfile — Centro Nikkei Argentino
-# Gestiona HTTPS automático (Let's Encrypt) en producción para SITE_DOMAIN y ADMIN_DOMAIN.
+# Caddyfile — Centro Nikkei Argentino (Sitio 100% Estático)
+# Sirve los archivos compilados por Astro (web/dist -> /srv/cna-site) directamente
+# con Caddy (0 MB de RAM de backend, sin Node.js, Directus ni PostgreSQL).
 
 (security_headers) {
 	header {
@@ -10,12 +11,12 @@
 	}
 }
 
-# Redirección www -> dominio canónico (solo aplica cuando SITE_DOMAIN no es localhost)
+# Redirección www -> dominio canónico
 www.{$SITE_DOMAIN} {
 	redir https://{$SITE_DOMAIN}{uri} permanent
 }
 
-# Sitio Público (Astro SSR)
+# Sitio Público Estático (Astro SSG)
 {$SITE_DOMAIN} {
 	encode zstd gzip
 	import security_headers
@@ -28,23 +29,19 @@ www.{$SITE_DOMAIN} {
 	@legacy_i18n path /en/* /ja/* /pt/*
 	redir @legacy_i18n / temporary
 
-	# Caché de assets estáticos compilados por Astro y medios cacheados
+	# Caché larga para assets compilados y medios estáticos
 	@static path /_astro/* /media/* /favicon*
 	header @static Cache-Control "public, max-age=31536000, immutable"
 
-	@proxied_media path /directus-assets/*
-	header @proxied_media Cache-Control "public, max-age=604800"
+	root * /srv/cna-site
+	try_files {path} {path}/index.html =404
+	file_server
 
-	reverse_proxy astro:4321
-}
-
-# Panel de Administración y API de Medios (Directus)
-{$ADMIN_DOMAIN} {
-	encode zstd gzip
-	import security_headers
-
-	@directus_assets path /assets/*
-	header @directus_assets Cache-Control "public, max-age=604800"
-
-	reverse_proxy directus:8055
+	handle_errors {
+		@404 expression `{err.status_code} == 404`
+		handle @404 {
+			rewrite * /404.html
+			file_server
+		}
+	}
 }

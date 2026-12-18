@@ -1,0 +1,538 @@
+# ==============================================================================
+# Configuración de Pages CMS — Centro Nikkei Argentino (cna-site)
+# ==============================================================================
+# Este archivo define el panel visual autoadministrable en https://app.pagescms.org
+# sin necesidad de servidor de base de datos ni contenedores de backend.
+# Todos los cambios guardados desde el panel crean commits limpios en Git.
+# ==============================================================================
+
+media:
+  input: web/public/media
+  output: /media
+  extensions: [jpg, jpeg, png, webp, svg, gif, pdf]
+
+content:
+  # ----------------------------------------------------------------------------
+  # 1. NOTICIAS Y NOVEDADES (Markdown + Editor visual con imágenes intercaladas)
+  # ----------------------------------------------------------------------------
+  - name: news
+    label: Noticias y Novedades
+    description: Publicá noticias, actividades culturales, convocatorias y avisos destacados. Podés insertar imágenes en cualquier parte del artículo.
+    type: collection
+    path: web/src/content/news
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, category_slug, status, published_at, is_pinned]
+      sort: [published_at, title]
+      default:
+        sort: published_at
+        order: desc
+    fields:
+      - name: status
+        label: Estado de publicación
+        description: Solo las noticias en estado "Publicado" aparecen en el sitio público.
+        type: select
+        default: published
+        options:
+          values:
+            - value: published
+              label: Publicado (visible en la web)
+            - value: draft
+              label: Borrador (oculto)
+            - value: archived
+              label: Archivado
+      - name: published_at
+        label: Fecha de publicación
+        description: Fecha visible en la tarjeta y encabezado de la noticia.
+        type: date
+      - name: title
+        label: Título de la noticia
+        type: string
+        required: true
+      - name: category_slug
+        label: Categoría / Área
+        type: select
+        default: institucional
+        options:
+          values:
+            - value: institucional
+              label: Institucional
+            - value: cursos
+              label: Cursos y Cultura
+            - value: jdn
+              label: Joven Destacado Nikkei (JDN)
+            - value: confra
+              label: CONFRA · Deporte
+            - value: dale
+              label: DALE! · Intercambio
+      - name: is_pinned
+        label: Fijar en el recuadro "Destacados" de la Portada
+        description: Activá esta opción para convocatorias importantes o avisos con fecha límite.
+        type: boolean
+        default: false
+      - name: cover_image_url
+        label: Imagen de portada
+        description: Imagen principal de la tarjeta en Portada y encabezado del artículo (recomendado horizontal 16:9).
+        type: image
+      - name: excerpt
+        label: Resumen breve (bajada)
+        description: 1 o 2 oraciones que aparecen debajo del título en la tarjeta de acceso directo.
+        type: text
+      - name: body
+        label: Cuerpo completo del artículo
+        description: Escribí la nota completa con subtítulos, listas, enlaces e imágenes intercaladas entre párrafos usando el botón de imagen de la barra.
+        type: rich-text
+      - name: locale
+        label: Idioma del artículo
+        type: select
+        default: es
+        options:
+          values:
+            - value: es
+              label: Español
+            - value: en
+              label: Inglés (próximamente)
+            - value: ja
+              label: Japonés (próximamente)
+
+  # ----------------------------------------------------------------------------
+  # 2. PORTADA / INICIO (Singleton JSON)
+  # ----------------------------------------------------------------------------
+  - name: home
+    label: Portada (Inicio)
+    description: Configurá el banner principal de bienvenida, tarjetas de ejes, videos de YouTube e instituciones amigas.
+    type: file
+    path: web/src/content/singletons/home.json
+    format: json
+    fields:
+      - name: hero_badge
+        label: Etiqueta superior del banner
+        description: "Texto corto en rojo arriba del título. Ej: INSTITUCIONAL · DESDE 1985"
+        type: string
+      - name: hero_image_url
+        label: Foto principal del banner
+        type: image
+      - name: hero_title
+        label: Título principal de bienvenida
+        type: string
+        required: true
+      - name: hero_subtitle
+        label: Subtítulo / Bajada de bienvenida
+        type: text
+      - name: hero_cta_label
+        label: Texto del botón principal
+        type: string
+      - name: hero_cta_url
+        label: Enlace del botón principal
+        description: "Ej: /noticias o /cursos"
+        type: string
+      - name: pillars
+        label: Ejes institucionales del Bento de Portada
+        type: object
+        list: true
+        fields:
+          - name: kicker
+            label: Sobretítulo corto
+            type: string
+          - name: title
+            label: Título de la tarjeta
+            type: string
+            required: true
+          - name: description
+            label: Descripción breve
+            type: string
+          - name: href
+            label: Enlace destino
+            type: string
+      - name: featured_videos
+        label: Videos institucionales en Portada (YouTube)
+        description: Agregá videos indicando su título, el código ID de YouTube y su imagen miniatura.
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Título del video
+            type: string
+            required: true
+          - name: youtube_id
+            label: "Código ID de YouTube (ej: liHRai5MCe8)"
+            type: string
+            required: true
+          - name: poster_url
+            label: Miniatura del video
+            type: image
+      - name: partners
+        label: Membresías e instituciones amigas
+        description: Logos que aparecen al pie de la Portada (FANA, UNICIN, APN).
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nombre de la institución
+            type: string
+            required: true
+          - name: href
+            label: Enlace web
+            type: string
+          - name: logo_url
+            label: Logo de la institución
+            type: image
+
+  # ----------------------------------------------------------------------------
+  # 3. CURSOS Y TALLERES (Colección JSON)
+  # ----------------------------------------------------------------------------
+  - name: courses
+    label: Cursos y Talleres
+    description: Administrá la oferta de cursos de Idioma Japonés, artes tradicionales y talleres culturales.
+    type: collection
+    path: web/src/content/courses
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, symbol, modality, status, sort]
+      sort: [sort, title]
+      default:
+        sort: sort
+        order: asc
+    fields:
+      - name: status
+        label: Visibilidad del curso
+        type: select
+        default: published
+        options:
+          values:
+            - value: published
+              label: Activo (visible en la web)
+            - value: paused
+              label: Pausado / Oculto temporalmente
+      - name: sort
+        label: Orden de aparición
+        description: Número menor aparece primero (1, 2, 3...).
+        type: number
+        default: 1
+      - name: title
+        label: Nombre del curso
+        type: string
+        required: true
+      - name: symbol
+        label: Carácter japonés (Kanji decorativo)
+        type: select
+        default: "文"
+        options:
+          values:
+            - value: "語"
+              label: "Idioma Japonés (語)"
+            - value: "漫"
+              label: "Manga / Dibujo (漫)"
+            - value: "墨"
+              label: "Sumi-e / Pintura (墨)"
+            - value: "書"
+              label: "Shodo / Caligrafía (書)"
+            - value: "折"
+              label: "Origami / Plegado (折)"
+            - value: "西"
+              label: "Español / Idiomas (西)"
+            - value: "文"
+              label: "Cultura General (文)"
+      - name: levels
+        label: Niveles disponibles
+        description: "Ej: Niveles I, II, III y IV / Todos los niveles"
+        type: string
+      - name: modality
+        label: Modalidad
+        description: "Ej: Cursos individuales y grupales"
+        type: string
+      - name: schedule
+        label: Días y horarios
+        type: string
+      - name: summary
+        label: Descripción del curso
+        type: text
+
+  # ----------------------------------------------------------------------------
+  # 4. PREMIO JOVEN DESTACADO NIKKEI — JDN (Colección JSON)
+  # ----------------------------------------------------------------------------
+  - name: jdn
+    label: Premio Joven Destacado (JDN)
+    description: Administrá cada edición anual del premio JDN, sus bases en PDF, formulario de postulación y lista de premiados.
+    type: collection
+    path: web/src/content/jdn
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: year
+      fields: [year, edition_roman, title, is_current]
+      sort: [year]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: year
+        label: Año de la edición
+        type: number
+        required: true
+      - name: edition_roman
+        label: Número en romanos (ej. XXXIX, XL)
+        type: string
+      - name: is_current
+        label: ¿Es la edición vigente / principal?
+        type: boolean
+        default: false
+      - name: title
+        label: Título de la edición
+        type: string
+        required: true
+      - name: description
+        label: Descripción / Presentación
+        type: text
+      - name: registration_url
+        label: Enlace al formulario de postulación (Google Forms)
+        type: string
+      - name: contact_email
+        label: Correo de consultas JDN
+        type: string
+        default: jdn@centronikkei.org.ar
+      - name: banner_image_url
+        label: Banner / Membrete de la edición
+        type: image
+      - name: bases_pdf_url
+        label: Archivo PDF de Bases y Condiciones
+        type: file
+      - name: laureates
+        label: Listado de Premiados y Menciones
+        type: object
+        list: true
+        fields:
+          - name: area
+            label: Área o Categoría
+            type: select
+            options:
+              values:
+                - value: Área Arte y Cultura
+                  label: Arte y Cultura
+                - value: Área Deportes
+                  label: Deportes
+                - value: Área Profesionales
+                  label: Profesionales
+                - value: Área Emprendedores
+                  label: Emprendedores
+                - value: Área Ciencia y Tecnología
+                  label: Ciencia y Tecnología
+                - value: Área Comunicación
+                  label: Comunicación
+                - value: Institución
+                  label: Institución
+                - value: Mención Especial
+                  label: Mención Especial
+          - name: name
+            label: Nombre completo o Institución
+            type: string
+            required: true
+
+  # ----------------------------------------------------------------------------
+  # 5. GALERÍA DE FOTOS (Colección JSON)
+  # ----------------------------------------------------------------------------
+  - name: gallery
+    label: Galería de Fotos
+    description: Creá álbumes fotográficos por evento y año subiendo las imágenes directamente desde tu computadora.
+    type: collection
+    path: web/src/content/gallery
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, year, sort]
+      sort: [sort, year]
+      default:
+        sort: sort
+        order: asc
+    fields:
+      - name: title
+        label: Título del álbum / evento
+        type: string
+        required: true
+      - name: year
+        label: Año del evento
+        type: number
+        required: true
+      - name: sort
+        label: Orden de aparición
+        type: number
+        default: 1
+      - name: photos
+        label: Fotografías del álbum
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Fotografía
+            type: image
+            required: true
+          - name: caption
+            label: Epígrafe o descripción de la foto
+            type: string
+
+  # ----------------------------------------------------------------------------
+  # 6. COMISIÓN DIRECTIVA (Colección JSON)
+  # ----------------------------------------------------------------------------
+  - name: board
+    label: Comisión Directiva
+    description: Nómina de autoridades por período de mandato y Comisión Revisora de Cuentas.
+    type: collection
+    path: web/src/content/board
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: period_label
+      fields: [period_label, is_current, needs_update_notice]
+    fields:
+      - name: period_label
+        label: "Período de mandato (ej: 2025 – 2027)"
+        type: string
+        required: true
+      - name: is_current
+        label: ¿Es la Comisión Directiva actual?
+        type: boolean
+        default: true
+      - name: needs_update_notice
+        label: Mostrar aviso de "Nómina pendiente de actualización"
+        type: boolean
+        default: false
+      - name: group_photo_url
+        label: Fotografía grupal institucional
+        type: image
+      - name: members
+        label: Integrantes y cargos
+        type: object
+        list: true
+        fields:
+          - name: role
+            label: "Cargo (ej: Presidenta, Tesorero, Vocal Titular)"
+            type: string
+            required: true
+          - name: full_name
+            label: Nombre y apellido
+            type: string
+            required: true
+          - name: group
+            label: Órgano
+            type: select
+            default: directiva
+            options:
+              values:
+                - value: directiva
+                  label: Comisión Directiva
+                - value: revisora
+                  label: Comisión Revisora de Cuentas
+
+  # ----------------------------------------------------------------------------
+  # 7. DIRECTORIO DE CORREOS DE CONTACTO (Singleton JSON reordenable)
+  # ----------------------------------------------------------------------------
+  - name: contacts
+    label: Correos de Contacto
+    description: Direcciones de correo electrónico directo por área o programa institucional.
+    type: file
+    path: web/src/content/singletons/contacts.json
+    format: json
+    fields:
+      - name: items
+        label: Correos por área
+        type: object
+        list: true
+        fields:
+          - name: area_name
+            label: Nombre del área o programa
+            type: string
+            required: true
+          - name: email
+            label: Dirección de correo electrónico
+            type: string
+            required: true
+          - name: description
+            label: Breve descripción de qué consultas recibe
+            type: string
+          - name: area_key
+            label: "Identificador interno (ej: administracion, jdn, dale)"
+            type: string
+
+  # ----------------------------------------------------------------------------
+  # 8. DATOS DE SEDE, HORARIOS Y REDES (Singleton JSON)
+  # ----------------------------------------------------------------------------
+  - name: settings
+    label: Datos de Sede, Horarios y Redes
+    description: Información institucional global que aparece en el encabezado, pie de página y sección Contacto.
+    type: file
+    path: web/src/content/singletons/settings.json
+    format: json
+    fields:
+      - name: site_name
+        label: Nombre de la institución
+        type: string
+        required: true
+      - name: japanese_subtitle
+        label: Nombre en japonés (subtítulo del logo)
+        type: string
+      - name: address
+        label: Dirección de la sede
+        type: string
+      - name: office_hours
+        label: Días y horarios de atención
+        type: string
+      - name: phone
+        label: Teléfono fijo
+        type: string
+      - name: primary_email
+        label: Correo electrónico principal
+        type: string
+      - name: whatsapp_number
+        label: Número visible de WhatsApp
+        type: string
+      - name: whatsapp_url
+        label: Enlace directo de WhatsApp
+        description: "Ej: https://api.whatsapp.com/send?phone=+5491122873437"
+        type: string
+      - name: facebook_url
+        label: Enlace a Facebook
+        type: string
+      - name: instagram_url
+        label: Enlace a Instagram
+        type: string
+      - name: twitter_url
+        label: Enlace a X / Twitter
+        type: string
+      - name: maps_embed_url
+        label: URL del mapa embebido (Google Maps)
+        type: text
+      - name: logo_url
+        label: Logo horizontal principal
+        type: image
+      - name: isotipo_url
+        label: Isotipo cuadrado / Favicon
+        type: image
+
+  # ----------------------------------------------------------------------------
+  # 9. CATEGORÍAS DE NOVEDADES (Singleton JSON)
+  # ----------------------------------------------------------------------------
+  - name: news_categories
+    label: Categorías de Noticias
+    description: Etiquetas disponibles para clasificar y filtrar las novedades en la web.
+    type: file
+    path: web/src/content/singletons/news_categories.json
+    format: json
+    fields:
+      - name: items
+        label: Categorías activas
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nombre visible
+            type: string
+            required: true
+          - name: slug
+            label: "Código corto (ej: institucional, cursos, jdn)"
+            type: string
+            required: true

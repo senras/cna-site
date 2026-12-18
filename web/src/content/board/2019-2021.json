@@ -1,0 +1,26 @@
+{
+  "period_label": "2019 – 2021",
+  "is_current": true,
+  "needs_update_notice": true,
+  "group_photo_url": "/media/images/blog/comision-directiva-2019-2021.jpg",
+  "members": [
+    { "role": "Presidenta", "full_name": "Jennifer Denise Oshiro", "group": "directiva" },
+    { "role": "Vicepresidente", "full_name": "Leandro Matías Uba", "group": "directiva" },
+    { "role": "Secretaria", "full_name": "Airin Hoshino", "group": "directiva" },
+    { "role": "Pro-Secretaria", "full_name": "Ayumi Florencia Ikei", "group": "directiva" },
+    { "role": "Tesorero", "full_name": "Horacio Yasuaki Nakabayaschi", "group": "directiva" },
+    { "role": "Pro-Tesorera", "full_name": "Natalia Sabrina Kawahira", "group": "directiva" },
+    { "role": "Vocal Titular", "full_name": "Joaquín Heianna", "group": "directiva" },
+    { "role": "Vocal Titular", "full_name": "Sergio Ernesto Miyagi", "group": "directiva" },
+    { "role": "Vocal Titular", "full_name": "Guido Heianna", "group": "directiva" },
+    { "role": "Vocal Titular", "full_name": "Natalia Paola Higa", "group": "directiva" },
+    { "role": "Vocal Titular", "full_name": "Melisa Mariné Sano", "group": "directiva" },
+    { "role": "Vocal Titular", "full_name": "Ana Francia Sato", "group": "directiva" },
+    { "role": "Vocal Suplente", "full_name": "Bárbara Stefania García Miyazato", "group": "directiva" },
+    { "role": "Vocal Suplente", "full_name": "Agustín Suárez", "group": "directiva" },
+    { "role": "Vocal Suplente", "full_name": "Carolina Kaori Nakamura", "group": "directiva" },
+    { "role": "Vocal Suplente", "full_name": "Mario Nakazato", "group": "directiva" },
+    { "role": "Revisora Titular", "full_name": "Gabriela Yoshihara", "group": "revisora" },
+    { "role": "Revisor Suplente", "full_name": "Alfredo Ishikawa", "group": "revisora" }
+  ]
+}

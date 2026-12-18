@@ -207,8 +207,14 @@ h4 {
 }
 
 /* === Prose para páginas institucionales y artículos === */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--ink-primary);
+}
+
 .prose p + p {
-  margin-top: 1.15rem;
+  margin-top: 1.2rem;
 }
 
 .prose h2 {
@@ -223,13 +229,15 @@ h4 {
   margin-bottom: 0.5rem;
 }
 
-.prose ul {
-  margin-top: 0.85rem;
-  padding-left: 1.25rem;
+.prose ul,
+.prose ol {
+  margin-top: 0.9rem;
+  margin-bottom: 1.15rem;
+  padding-left: 1.4rem;
 }
 
 .prose li + li {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
 }
 
 .prose a {
@@ -240,6 +248,81 @@ h4 {
 
 .prose a:hover {
   color: var(--cna-red);
+}
+
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: cover;
+  margin-block: 1.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+.prose blockquote {
+  margin-block: 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border-left: 3px solid var(--cna-red);
+  background-color: var(--surface-paper);
+  color: var(--ink-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  padding: 0.15rem 0.4rem;
+  background-color: var(--surface-paper);
+  border-radius: var(--radius-sm);
+  color: var(--cna-navy);
+}
+
+/* === Artículo de Novedades === */
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-bottom: 0.85rem;
+}
+
+.article-title {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 0.85rem;
+}
+
+.article-lead {
+  font-size: var(--text-lg);
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.article-cover {
+  margin: 0 0 2.25rem 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+.article-cover img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.article-footer {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
 }
 
 /* === Accesibilidad === */
