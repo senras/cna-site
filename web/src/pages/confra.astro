@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+
+const disciplines = [
+  'Atletismo',
+  'Bowling',
+  'Futsal',
+  'Golf',
+  'Judo',
+  'Karate',
+  'Natación',
+  'Tenis',
+  'Tenis de Mesa',
+  'Voleibol',
+];
+
+const confraPhotos = [
+  {
+    src: '/media/images/confra/confra-delegacion-01.jpeg',
+    caption: 'Delegación Argentina en la Confraternidad Deportiva Internacional Nikkei (CONFRA)',
+  },
+  {
+    src: '/media/images/confra/confra-evento-02.jpeg',
+    caption: 'Encuentro deportivo panamericano de delegaciones Nikkei',
+  },
+  {
+    src: '/media/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-01.jpg',
+    caption: 'Participación argentina en Confraternidad Deportiva Internacional',
+  },
+  {
+    src: '/media/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-02.jpg',
+    caption: 'Competencia y camaradería entre atletas nikkei de las Américas',
+  },
+];
+---
+
+<BaseLayout
+  title="CONFRA · Confraternidad Deportiva Internacional Nikkei"
+  description="Historia desde 1968, disciplinas deportivas y participación de la delegación argentina coordinada por el Centro Nikkei Argentino en CONFRA."
+  ogImage="/media/images/confra/confra-delegacion-01.jpeg"
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span>{' '}
+        <span>Programas</span> <span aria-hidden="true">/</span>{' '}
+        <span>CONFRA</span>
+      </nav>
+      <span class="eyebrow">Deporte Panamericano · Desde 1968</span>
+      <h1 class="section-title">CONFRA · Confraternidad Deportiva Internacional Nikkei</h1>
+      <p class="section-lead">
+        El encuentro polideportivo internacional que une a atletas e instituciones nikkei de las
+        Américas a través del deporte, la amistad y los valores compartidos.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container split-grid">
+      <div class="prose">
+        <h2 style="margin-top: 0;">¿Qué es el CONFRA?</h2>
+        <p>
+          La <strong>Confraternidad Deportiva Internacional Nikkei (CONFRA)</strong> nació en{' '}
+          <strong>1968</strong> con el propósito de estrechar los vínculos de amistad, cooperación e
+          identidad cultural entre las comunidades de descendientes japoneses del continente a través
+          de la práctica deportiva amateur.
+        </p>
+        <p>
+          A lo largo de su historia, la <strong>República Argentina</strong> ha tenido un rol
+          protagónico tanto en la conformación de delegaciones nacionales como en la organización
+          del torneo, habiendo sido sede anfitriona en <strong>1970, 1975, 1981, 1992</strong> y en
+          la <strong>XXV edición celebrada en Buenos Aires en febrero de 2023</strong>.
+        </p>
+
+        <h3>Objetivos institucionales</h3>
+        <ul>
+          <li>Fomentar la amistad duradera y el intercambio cultural entre deportistas nikkei de distintos países.</li>
+          <li>Promover los valores de respeto, disciplina, juego limpio y superación personal.</li>
+          <li>Integrar nuevas generaciones de jóvenes deportistas a la vida institucional comunitaria.</li>
+        </ul>
+      </div>
+
+      <aside class="info-panel info-panel--paper">
+        <span class="badge badge--blue" style="margin-bottom: 0.65rem;">10 Deportes Oficiales</span>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.65rem;">
+          Disciplinas deportivas (masculino y femenino)
+        </h3>
+        <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 1rem;">
+          Las delegaciones compiten en pruebas individuales y deportes de conjunto en distintas
+          categorías por edad:
+        </p>
+        <ul class="chips-list" style="margin-bottom: 1.5rem;">
+          {disciplines.map((d) => <li class="chip">{d}</li>)}
+        </ul>
+
+        <div style="border-top: 1px solid var(--border-hairline); padding-top: 1rem;">
+          <strong style="display: block; font-size: var(--text-sm); color: var(--cna-navy); margin-bottom: 0.45rem;">
+            ¿Querés sumarte a la delegación argentina?
+          </strong>
+          <p style="font-size: var(--text-xs); color: var(--ink-secondary); margin-bottom: 0.85rem;">
+            Escribinos para conocer las próximas convocatorias selectivas y entrenamientos por
+            disciplina.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <a href="mailto:info@centronikkei.org.ar?subject=Consulta%20Delegaci%C3%B3n%20CONFRA" class="btn btn--navy" style="padding: 0.45rem 0.9rem;">
+              Contactar coordinación
+            </a>
+            <a href="/relaciones-internacionales" class="btn btn--outline" style="padding: 0.45rem 0.9rem;">
+              Ver Red Panamericana
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Registro Fotográfico</span>
+          <h2 class="section-title">Delegación Argentina en CONFRA</h2>
+        </div>
+        <a href="/galeria" class="link-arrow">
+          Ver más álbumes en Galería <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <GalleryGrid group="confra" photos={confraPhotos} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1022,3 +1022,211 @@
   border-color: var(--cna-navy);
   color: #ffffff;
 }
+
+/* ==========================================================================
+   7. SECCIONES INTERIORES (Institucional, Autoridades, JDN, Programas)
+   ========================================================================== */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.split-grid--equal {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 880px) {
+  .split-grid,
+  .split-grid--equal {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.info-panel {
+  padding: 1.5rem;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.info-panel--accent {
+  background-color: var(--cna-sky-soft);
+  border-color: rgba(27, 108, 168, 0.25);
+  border-top: 3px solid var(--cna-blue);
+}
+
+.info-panel--paper {
+  background-color: var(--surface-paper);
+}
+
+.media-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  background-color: var(--surface-muted);
+}
+
+.media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.media-frame figcaption {
+  padding: 0.65rem 1rem;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  background-color: var(--surface-white);
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* Grilla de Valores Institucionales */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+
+.value-card {
+  padding: 1.25rem;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--cna-navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.value-card__kanji {
+  display: inline-block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--cna-red);
+  margin-bottom: 0.35rem;
+}
+
+.value-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.value-card__desc {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+/* Nómina de Comisión Directiva */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 1rem;
+}
+
+.board-member {
+  padding: 1.05rem 1.2rem;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--cna-navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.board-member--highlight {
+  border-left-color: var(--cna-red);
+}
+
+.board-member__role {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cna-blue);
+  margin-bottom: 0.2rem;
+}
+
+.board-member--highlight .board-member__role {
+  color: var(--cna-red);
+}
+
+.board-member__name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* Premio JDN — Caja de Acción y Premiados */
+.jdn-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  margin-top: 1.5rem;
+  background-color: var(--cna-sky-soft);
+  border: 1px solid rgba(27, 108, 168, 0.24);
+  border-left: 4px solid var(--cna-red);
+  border-radius: var(--radius-md);
+}
+
+.laureates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 0.9rem;
+}
+
+.laureate-card {
+  padding: 0.95rem 1.15rem;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.laureate-card__area {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cna-blue);
+  margin-bottom: 0.2rem;
+}
+
+.laureate-card__name {
+  font-weight: 700;
+  color: var(--cna-navy);
+}
+
+/* Chips / Disciplinas */
+.chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0;
+}
+
+.chip {
+  padding: 0.4rem 0.85rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--cna-navy);
+}
+
+.album-block + .album-block {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border-hairline);
+}

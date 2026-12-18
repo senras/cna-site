@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import { getJdnEditions } from '../lib/content.js';
+
+const editions = await getJdnEditions();
+const currentEdition = editions.find((e) => e.is_current) || editions[0];
+
+const awardAreas = [
+  'Arte y Cultura',
+  'Deportes',
+  'Profesionales',
+  'Emprendedores',
+  'Ciencia y Tecnología',
+  'Comunicación',
+  'Instituciones',
+];
+---
+
+<BaseLayout
+  title="Joven Destacado Nikkei (JDN) · Premio Anual"
+  description="Galardón anual del Centro Nikkei Argentino al mérito y aporte en la sociedad argentina: bases PDF, postulación, galerías y premiados."
+  ogImage={currentEdition?.banner_image_url || '/media/images/jdn/2024/jdn-2024-01.jpeg'}
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span>{' '}
+        <span>Programas</span> <span aria-hidden="true">/</span>{' '}
+        <span>Joven Destacado Nikkei (JDN)</span>
+      </nav>
+      <span class="eyebrow">Reconocimiento Anual CNA</span>
+      <h1 class="section-title">Premio Joven Destacado Nikkei (JDN)</h1>
+      <p class="section-lead">
+        Distinción anual que visibiliza a jóvenes e instituciones de la colectividad japonesa por su
+        trayectoria, compromiso y aporte destacado a la sociedad argentina.
+      </p>
+    </div>
+  </header>
+
+  {currentEdition && (
+    <section class="section">
+      <div class="container">
+        <div class="split-grid" style="align-items: center;">
+          <div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span class="badge badge--solid-red">
+                Edición {currentEdition.edition_roman || currentEdition.year}
+              </span>
+              <span class="badge badge--blue">Año {currentEdition.year}</span>
+            </div>
+
+            <h2 style="font-size: var(--text-2xl); margin-bottom: 0.75rem;">
+              {currentEdition.title}
+            </h2>
+            <p style="color: var(--ink-secondary); font-size: var(--text-lg); line-height: 1.65; margin-bottom: 1.25rem;">
+              {currentEdition.description}
+            </p>
+
+            <strong style="display: block; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--cna-navy); margin-bottom: 0.55rem;">
+              Áreas de distinción evaluadas
+            </strong>
+            <ul class="chips-list">
+              {awardAreas.map((area) => <li class="chip">{area}</li>)}
+            </ul>
+          </div>
+
+          {currentEdition.banner_image_url && (
+            <figure class="media-frame" style="background: #ffffff; padding: 1.25rem;">
+              <img
+                src={currentEdition.banner_image_url}
+                alt={currentEdition.title}
+                style="object-fit: contain; max-height: 280px;"
+              />
+            </figure>
+          )}
+        </div>
+
+        <!-- Caja de Acción: Bases PDF + Inscripción + Email JDN -->
+        <div class="jdn-action-bar">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            {currentEdition.bases_pdf_url && (
+              <a
+                href={currentEdition.bases_pdf_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--navy"
+              >
+                Descargar Bases y Condiciones (PDF)
+              </a>
+            )}
+            {currentEdition.registration_url && (
+              <a
+                href={currentEdition.registration_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+              >
+                Ficha de Postulación Online <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+
+          {currentEdition.contact_email && (
+            <div class="contact-card__actions" style="margin-top: 0;">
+              <span style="font-size: var(--text-xs); font-weight: 600; color: var(--cna-navy);">
+                Consultas JDN:
+              </span>
+              <code class="contact-email-code">{currentEdition.contact_email}</code>
+              <button
+                type="button"
+                class="btn btn--outline"
+                style="padding: 0.38rem 0.75rem;"
+                data-copy-email={currentEdition.contact_email}
+                data-label="Copiar"
+              >
+                Copiar
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Listado de Premiados y Menciones -->
+  {editions.some((e) => e.laureates && e.laureates.length > 0) && (
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Cuadro de Honor</span>
+            <h2 class="section-title">Premiados y menciones destacadas</h2>
+          </div>
+        </div>
+
+        {editions
+          .filter((ed) => ed.laureates && ed.laureates.length > 0)
+          .map((ed) => (
+            <div style="margin-bottom: 2rem;">
+              <h3 style="font-size: 1.18rem; margin-bottom: 1rem;">
+                {ed.title} ({ed.year})
+              </h3>
+              <div class="laureates-grid">
+                {ed.laureates.map((item) => (
+                  <article class="laureate-card">
+                    <span class="laureate-card__area">{item.area}</span>
+                    <span class="laureate-card__name">{item.name}</span>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Galerías Fotográficas por Edición -->
+  {editions.some((e) => e.photos && e.photos.length > 0) && (
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Ceremonias de Premiación</span>
+            <h2 class="section-title">Galerías fotográficas JDN</h2>
+          </div>
+        </div>
+
+        {editions
+          .filter((ed) => ed.photos && ed.photos.length > 0)
+          .map((ed) => (
+            <div class="album-block">
+              <h3 style="font-size: 1.2rem; margin-bottom: 0.9rem;">
+                Edición {ed.year} — {ed.title} ({ed.photos.length} fotos)
+              </h3>
+              <GalleryGrid group={`jdn-${ed.year}`} photos={ed.photos} />
+            </div>
+          ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

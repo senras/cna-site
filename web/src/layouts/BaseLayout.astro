@@ -73,6 +73,48 @@ const currentPath = Astro.url.pathname;
     </main>
     <Footer settings={settings} />
 
+    <!-- Visor Lightbox global (<dialog> nativo para GalleryGrid) -->
+    <dialog id="gallery-lightbox" class="lightbox-dialog" aria-label="Visor de fotografías ampliadas">
+      <div class="lightbox-dialog__body">
+        <img class="lightbox-dialog__img" data-lb-img src="" alt="" />
+        <div class="lightbox-dialog__bar">
+          <div>
+            <strong data-lb-counter style="margin-right: 0.65rem; color: var(--cna-sky);"></strong>
+            <span data-lb-caption></span>
+          </div>
+          <div style="display: flex; gap: 0.45rem;">
+            <button
+              type="button"
+              class="btn btn--outline-light"
+              style="padding: 0.35rem 0.7rem;"
+              data-lb-prev
+              aria-label="Fotografía anterior"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              class="btn btn--outline-light"
+              style="padding: 0.35rem 0.7rem;"
+              data-lb-next
+              aria-label="Fotografía siguiente"
+            >
+              →
+            </button>
+            <button
+              type="button"
+              class="btn btn--primary"
+              style="padding: 0.35rem 0.75rem;"
+              data-lb-close
+              aria-label="Cerrar visor"
+            >
+              Cerrar ✕
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
     <script src="../scripts/nav.js"></script>
     <script src="../scripts/lite-youtube.js"></script>
     <script src="../scripts/lightbox.js"></script>

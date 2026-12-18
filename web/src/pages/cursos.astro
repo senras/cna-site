@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CourseCard from '../components/CourseCard.astro';
+import { getCourses, getSiteSettings } from '../lib/content.js';
+
+const [courses, settings] = await Promise.all([getCourses(), getSiteSettings()]);
+---
+
+<BaseLayout
+  title="Cursos de Idioma y Cultura Japonesa"
+  description="Cursos abiertos a toda la comunidad en el Centro Nikkei Argentino: Idioma Japonés, Manga, Sumi-e, Shodo, Origami y Español para Extranjeros."
+  ogImage="/media/images/archivo-wp/banners/banner-cursos.jpg"
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>Cursos</span>
+      </nav>
+      <span class="eyebrow">Formación Abierta a la Comunidad</span>
+      <h1 class="section-title">Cursos de idioma y cultura japonesa</h1>
+      <p class="section-lead">
+        Propuestas formativas individuales y grupales abiertas tanto a descendientes nikkei como al
+        público general interesado en la lengua y las artes tradicionales y contemporáneas de Japón.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="courses-grid">
+        {courses.map((course) => <CourseCard course={course} />)}
+      </div>
+
+      <!-- Banda informativa de inscripción y consultas -->
+      <div class="info-panel info-panel--accent" style="margin-top: 2.75rem;">
+        <div class="split-grid" style="align-items: center;">
+          <div>
+            <span class="badge badge--blue" style="margin-bottom: 0.55rem;">
+              Inscripciones y Consultas
+            </span>
+            <h2 style="font-size: 1.35rem; margin-bottom: 0.55rem;">
+              ¿Cómo consultar horarios, cupos y aranceles vigentes?
+            </h2>
+            <p style="color: var(--ink-secondary); font-size: var(--text-sm); line-height: 1.65;">
+              La inscripción y coordinación de niveles se realiza a través de nuestra Administración.
+              Podés escribirnos directamente por WhatsApp o correo electrónico indicando el curso de
+              tu interés, o acercarte con turno previo a nuestra sede en{' '}
+              <strong>{settings.address}</strong> ({settings.office_hours}).
+            </p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <a
+              href={settings.whatsapp_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp"
+            >
+              Consultar cursos por WhatsApp ({settings.whatsapp_number})
+            </a>
+
+            <div class="contact-card__actions" style="margin-top: 0; justify-content: center;">
+              <code class="contact-email-code">{settings.primary_email}</code>
+              <a
+                href={`mailto:${settings.primary_email}?subject=${encodeURIComponent('Consulta sobre Cursos CNA')}`}
+                class="btn btn--navy"
+                style="padding: 0.48rem 0.9rem;"
+              >
+                Enviar correo
+              </a>
+              <button
+                type="button"
+                class="btn btn--outline"
+                style="padding: 0.48rem 0.9rem;"
+                data-copy-email={settings.primary_email}
+                data-label="Copiar"
+              >
+                Copiar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

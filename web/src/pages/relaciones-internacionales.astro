@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+
+const intlPhotos = [
+  {
+    src: '/media/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-1.jpg',
+    caption: 'Delegación argentina en encuentros panamericanos Nikkei',
+  },
+  {
+    src: '/media/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-2.jpg',
+    caption: 'Representación institucional del CNA en convenciones internacionales',
+  },
+  {
+    src: '/media/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-3.jpg',
+    caption: 'Intercambio entre comunidades nikkei de las Américas y el Japón',
+  },
+  {
+    src: '/media/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-4.jpg',
+    caption: 'Actividades conjuntas de liderazgo e integración regional',
+  },
+  {
+    src: '/media/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-5.jpg',
+    caption: 'Encuentro de delegaciones en el marco de APN y COPANI',
+  },
+  {
+    src: '/media/images/archivo-wp/relaciones-internacionales/relaciones-internacionales-6.jpg',
+    caption: 'Confraternidad y vinculación institucional internacional del CNA',
+  },
+];
+
+const sisterYouthPrograms = [
+  { country: 'Argentina (CNA)', name: 'DALE!' },
+  { country: 'Brasil', name: 'Movimente' },
+  { country: 'Paraguay', name: 'Fénix' },
+  { country: 'Perú', name: 'Lidercambio' },
+  { country: 'México', name: 'Vibrajoven' },
+];
+---
+
+<BaseLayout
+  title="Relaciones Internacionales · APN, COPANI y Red Panamericana"
+  description="Vinculación internacional del Centro Nikkei Argentino: representante oficial ante APN y UNICIN, delegaciones COPANI, CONFRA e intercambios juveniles."
+  ogImage="/media/images/archivo-wp/banners/banner-relaciones-inter.jpg"
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span>{' '}
+        <a href="/cna">Institucional</a> <span aria-hidden="true">/</span>{' '}
+        <span>Relaciones Internacionales</span>
+      </nav>
+      <span class="eyebrow">Proyección Panamericana</span>
+      <h1 class="section-title">Relaciones Internacionales</h1>
+      <p class="section-lead">
+        Articulamos la participación de delegaciones argentinas en convenciones, encuentros
+        deportivos y programas de intercambio juvenil junto a las comunidades nikkei de América y
+        Japón.
+      </p>
+    </div>
+  </header>
+
+  <!-- 1. APN y COPANI -->
+  <section class="section">
+    <div class="container split-grid">
+      <div class="prose">
+        <h2 style="margin-top: 0;">Asociación Panamericana Nikkei (APN) y COPANI</h2>
+        <p>
+          El <strong>Centro Nikkei Argentino</strong> es el representante oficial de la República
+          Argentina ante la <strong>Asociación Panamericana Nikkei (APN)</strong>, red continental
+          que nuclea a instituciones representativas de países de las Américas junto al Japón como
+          miembro extrarregional, así como ante la{' '}
+          <strong>Unión Internacional de Clubes e Instituciones Nikkei (UNICIN)</strong>.
+        </p>
+
+        <h3>Convención Panamericana Nikkei (COPANI)</h3>
+        <p>
+          Celebrada de manera bienal desde <strong>1981</strong> en distintas ciudades del
+          continente, la <strong>COPANI</strong> constituye el principal foro panamericano de
+          reflexión, intercambio cultural, empresarial, académico y juvenil de las comunidades
+          nikkei.
+        </p>
+        <p>
+          Desde el área de Relaciones Internacionales coordinamos la acreditación y acompañamiento
+          de la delegación argentina en cada edición.
+        </p>
+      </div>
+
+      <aside class="info-panel info-panel--accent">
+        <span class="badge badge--blue" style="margin-bottom: 0.65rem;">Contacto Directo</span>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">
+          Área Relaciones Internacionales y COPANI
+        </h3>
+        <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 1rem;">
+          Para consultas sobre próximas convocatorias de COPANI, delegaciones argentinas y
+          vinculación institucional panamericana:
+        </p>
+        <div class="contact-card__actions" style="margin-bottom: 1.25rem;">
+          <code class="contact-email-code">copani@centronikkei.org.ar</code>
+          <a href="mailto:copani@centronikkei.org.ar" class="btn btn--navy" style="padding: 0.42rem 0.85rem;">
+            Enviar correo
+          </a>
+          <button
+            type="button"
+            class="btn btn--outline"
+            style="padding: 0.42rem 0.85rem;"
+            data-copy-email="copani@centronikkei.org.ar"
+            data-label="Copiar"
+          >
+            Copiar
+          </button>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-hairline); padding-top: 1rem;">
+          <strong style="display: block; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--cna-navy); margin-bottom: 0.5rem;">
+            Enlaces institucionales de la red
+          </strong>
+          <ul style="list-style: none; padding: 0; font-size: var(--text-sm); display: grid; gap: 0.35rem;">
+            <li>
+              <a href="http://apnorg.atwebpages.com/index.html" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                Asociación Panamericana Nikkei (APN) <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://copani.org" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                Portal Oficial COPANI <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="http://fana.org.ar/" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                FANA — Federación en Argentina <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Programas Panamericanos: CONFRA e Intercambios Juveniles -->
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Encuentros Continentales</span>
+          <h2 class="section-title">Deporte panamericano y red de intercambios juveniles</h2>
+        </div>
+      </div>
+
+      <div class="split-grid split-grid--equal">
+        <article class="info-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="badge badge--blue" style="margin-bottom: 0.65rem;">Desde 1968</span>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.65rem;">
+              CONFRA · Confraternidad Deportiva Internacional Nikkei
+            </h3>
+            <p style="color: var(--ink-secondary); margin-bottom: 1rem;">
+              Encuentro deportivo internacional que reúne a centenares de atletas nikkei en diez
+              disciplinas individuales y colectivas. Argentina ha sido anfitriona histórica en
+              múltiples ediciones, incluyendo la XXV edición celebrada en Buenos Aires en 2023.
+            </p>
+          </div>
+          <div>
+            <a href="/confra" class="btn btn--navy">
+              Conocer CONFRA Argentina <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="info-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="badge badge--red" style="margin-bottom: 0.65rem;">Liderazgo 18–35 años</span>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.65rem;">
+              Red Latinoamericana de Intercambios Juveniles
+            </h3>
+            <p style="color: var(--ink-secondary); margin-bottom: 0.9rem;">
+              A través de nuestro programa <strong>DALE!</strong> trabajamos en sintonía con los
+              espacios vivenciales hermanos de toda la región:
+            </p>
+            <ul class="chips-list" style="margin-bottom: 1.25rem;">
+              {sisterYouthPrograms.map((p) => (
+                <li class="chip">{p.country}: {p.name}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <a href="/dale" class="btn btn--primary">
+              Conocer el programa DALE! <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Registro Fotográfico Internacional -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Archivo Fotográfico</span>
+          <h2 class="section-title">Delegaciones y encuentros internacionales</h2>
+        </div>
+        <a href="/galeria" class="link-arrow">
+          Ver galería completa <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <GalleryGrid group="relaciones-internacionales" photos={intlPhotos} />
+    </div>
+  </section>
+</BaseLayout>

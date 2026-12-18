@@ -50,10 +50,10 @@ flowchart LR
     Visitor -.->|Iframe diferido| Maps["Google Maps"]
 ```
 
-### Por qué se adoptó esta arquitectura (en reemplazo de Directus + PostgreSQL)
+### Por qué se adoptó esta arquitectura 
 
 1. **Consumo nulo de recursos en el VPS (0 MB RAM de backend):**
-   - Mantener PostgreSQL 16 + Directus 11 + Node SSR activos 24/7 consumía ~700–900 MB de RAM para un sitio cuyo contenido cambia aproximadamente una vez al mes.
+   - Mantener PostgreSQL 16 + un CMS como Directus + Node SSR activos 24/7 consumía ~700–900 MB de RAM para un sitio cuyo contenido cambia aproximadamente una vez al mes.
    - Al compilar a archivos estáticos (`HTML/CSS/JS`), el servidor web (**Caddy**) entrega los archivos directamente desde disco con consumo despreciable de memoria y máxima velocidad de respuesta (TTFB inmediato), liberando recursos del VPS para otras aplicaciones.
 2. **Edición colaborativa simple para el CNA + control total en Git:**
    - **Pages CMS** lee el archivo [`.pages.yml`](../.pages.yml) del repositorio y construye automáticamente un panel web en español con validaciones, textos de ayuda, listas repetibles anidadas (premiados JDN, álbumes de fotos, comisión directiva, videos) y selectores de imágenes y PDFs.
@@ -134,11 +134,20 @@ cna-site/
         │   ├── ContactCard.astro
         │   └── PlaceholderBanner.astro
         └── pages/
-            ├── index.astro             # Portada principal institucional
+            ├── index.astro                 # Portada principal institucional
+            ├── cna.astro                   # ¿Qué es el CNA? (Historia, Misión, Visión y Valores)
+            ├── comision-directiva.astro    # Autoridades vigentes y Revisora de Cuentas
+            ├── relaciones-internacionales.astro # APN, COPANI y red panamericana
+            ├── cursos.astro                # Catálogo de cursos e inscripción vía Administración
+            ├── confra.astro                # Confraternidad Deportiva Internacional Nikkei
+            ├── joven-destacado-nikkei.astro # Premio JDN: bases PDF, postulación, premiados y galerías
+            ├── dale.astro                  # Intercambio juvenil internacional DALE!
+            ├── galeria.astro               # 6 álbumes con filtro por año y Lightbox <dialog>
+            ├── contacto.astro              # Directorio de áreas, sede, WhatsApp y Google Maps
             ├── noticias/
-            │   ├── index.astro         # Catálogo completo con filtro interactivo por categoría
-            │   └── [slug].astro        # Vista detallada de artículo con imágenes intercaladas
-            └── 404.astro               # Página 404 estática integrada con handle_errors de Caddy
+            │   ├── index.astro             # Catálogo completo con filtro interactivo por categoría
+            │   └── [slug].astro            # Vista detallada de artículo con imágenes intercaladas
+            └── 404.astro                   # Página 404 estática integrada con handle_errors de Caddy
 ```
 
 ---
@@ -227,7 +236,7 @@ Ante cada cambio guardado en Pages CMS o `git push` sobre `main`, el workflow [`
 - [x] **Hito 1 — Base de Contenidos y Pages CMS:** Migración de colecciones y singletons a `web/src/content/`, validación Zod en `content.config.mjs` y panel completo en español en `.pages.yml`.
 - [x] **Hito 2 — Sistema de Diseño y Layout Global (Astro SSG):** `tokens.css`, `base.css`, `components.css`, `Header`, `Footer` y scripts modulares en Vanilla JS.
 - [x] **Hito 3 — Portada + Módulo Completo de Novedades:** Hero Bento, bloque de Novedades + Destacados, catálogo `/noticias` con filtro por categoría y vista de artículo `/noticias/[slug]` con soporte de imágenes intercaladas.
-- [ ] **Hito 4 — Páginas Interiores Restantes:** Completar las vistas dedicadas `/cna`, `/comision-directiva`, `/relaciones-internacionales`, `/cursos`, `/confra`, `/joven-destacado-nikkei`, `/dale`, `/galeria` y `/contacto` consumiendo los helpers ya listos en `web/src/lib/content.js`.
+- [x] **Hito 4 — Páginas Interiores Restantes:** Completadas las vistas dedicadas `/cna`, `/comision-directiva`, `/relaciones-internacionales`, `/cursos`, `/confra`, `/joven-destacado-nikkei`, `/dale`, `/galeria` y `/contacto` integradas con `web/src/lib/content.js`, Lightbox global `<dialog>` y Pages CMS.
 - [ ] **Hito 5 — Conexión a GitHub / Pages CMS y Cutover DNS:** Subir repositorio a GitHub, invitar colaboradores del CNA en Pages CMS, activar deploy automático y migrar el dominio `centronikkei.org.ar`.
 
 ### Fase 2 — Captación y Participación (Posterior)

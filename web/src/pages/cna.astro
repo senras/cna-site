@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const values = [
+  { kanji: '誠', title: 'Honestidad', desc: 'Transparencia e integridad en cada acción institucional y comunitaria.' },
+  { kanji: '礼', title: 'Respeto', desc: 'Reconocimiento y valoración de nuestras raíces, mayores y diversidad cultural.' },
+  { kanji: '責', title: 'Responsabilidad', desc: 'Compromiso sostenido con los objetivos asumidos ante la comunidad.' },
+  { kanji: '律', title: 'Disciplina', desc: 'Constancia, método y dedicación en el aprendizaje y el trabajo en equipo.' },
+  { kanji: '和', title: 'Solidaridad', desc: 'Cooperación mutua, vocación de servicio e integración social.' },
+  { kanji: '恩', title: 'Gratitud', desc: 'Memoria activa hacia los pioneros inmigrantes y hacia la sociedad argentina.' },
+  { kanji: '謙', title: 'Humildad', desc: 'Apertura permanente para aprender, escuchar y construir colectivamente.' },
+];
+
+const missionAxes = [
+  'Promover y difundir el idioma, las artes tradicionales y los valores de la cultura japonesa en toda la sociedad argentina.',
+  'Impulsar la participación, capacitación y liderazgo de las nuevas generaciones a través de espacios culturales, deportivos y vivenciales.',
+  'Fortalecer los lazos de amistad e integración entre instituciones nikkei de la Argentina, las Américas y el Japón.',
+  'Reconocer y visibilizar el aporte positivo de jóvenes y organizaciones nikkei al desarrollo cultural, social, deportivo y profesional del país.',
+];
+---
+
+<BaseLayout
+  title="¿Qué es el CNA? · Historia, Misión y Valores"
+  description="Conocé la historia desde 1985, los valores, reconocimientos internacionales, misión y visión del Centro Nikkei Argentino."
+  ogImage="/media/images/archivo-wp/banners/banner-cna.jpg"
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span>{' '}
+        <span>Institucional</span> <span aria-hidden="true">/</span>{' '}
+        <span>¿Qué es el CNA?</span>
+      </nav>
+      <span class="eyebrow">Identidad Institucional</span>
+      <h1 class="section-title">¿Qué es el Centro Nikkei Argentino?</h1>
+      <p class="section-lead">
+        Desde 1985 tendiendo puentes culturales y generacionales entre las raíces japonesas, la
+        comunidad panamericana y la sociedad argentina.
+      </p>
+    </div>
+  </header>
+
+  <!-- 1. Reseña Histórica y Liderazgo -->
+  <section class="section">
+    <div class="container split-grid">
+      <div class="prose">
+        <h2 style="margin-top: 0;">Nuestra historia y vocación abierta</h2>
+        <p>
+          El <strong>Centro Nikkei Argentino (CNA)</strong> es una asociación civil sin fines de
+          lucro fundada en <strong>1985</strong> en la Ciudad de Buenos Aires por descendientes de
+          japoneses (<em>Nikkei</em>) con la convicción de integrar activamente el legado cultural
+          japonés con la vida social y cultural de la Argentina.
+        </p>
+        <p>
+          Fiel a su espíritu inclusivo, el CNA es una institución <strong>abierta a toda la
+          comunidad</strong>: reúne tanto a descendientes japoneses de distintas generaciones como a
+          todas las personas sin ascendencia nipona interesadas en aprender el idioma, practicar sus
+          artes y compartir sus valores.
+        </p>
+
+        <h3>¿Quiénes lideran la institución?</h3>
+        <p>
+          La conducción del CNA está integrada por jóvenes profesionales y voluntarios que trabajan
+          <em>ad honorem</em>, acompañados y asesorados por referentes de amplia trayectoria dentro
+          de la colectividad japonesa en la Argentina.
+        </p>
+        <p>
+          A nivel nacional e internacional, el CNA forma parte de la{' '}
+          <strong>Federación de Asociaciones Nikkei en la Argentina (FANA)</strong> y es el
+          representante oficial de la Argentina ante la{' '}
+          <strong>Asociación Panamericana Nikkei (APN)</strong> y la{' '}
+          <strong>Unión Internacional de Clubes e Instituciones Nikkei (UNICIN)</strong>.
+        </p>
+      </div>
+
+      <figure class="media-frame">
+        <img
+          src="/media/images/archivo-wp/banners/banner-cna.jpg"
+          alt="Actividades culturales e institucionales del Centro Nikkei Argentino"
+        />
+        <figcaption>
+          Más de cuatro décadas promoviendo el encuentro cultural, el deporte panamericano y el
+          liderazgo juvenil desde Buenos Aires.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Hitos y Reconocimientos Oficiales -->
+  <section class="section section--navy">
+    <div class="container inst-band">
+      <div>
+        <span class="eyebrow">Trayectoria y Distinciones</span>
+        <h2 class="section-title" style="margin-bottom: 0.9rem;">
+          Reconocimiento nacional e internacional
+        </h2>
+        <p style="color: var(--ink-on-dark-muted); max-width: 58ch;">
+          La labor sostenida del Centro Nikkei Argentino en favor del intercambio cultural y la
+          integración comunitaria ha sido distinguida oficialmente tanto en el Japón como en la
+          República Argentina.
+        </p>
+      </div>
+
+      <div class="inst-stats">
+        <div class="stat-tile">
+          <span class="stat-tile__num">1985</span>
+          <span class="stat-tile__label">Fundación del Centro Nikkei Argentino en Buenos Aires</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile__num">1998</span>
+          <span class="stat-tile__label">Distinción del Ministerio de Relaciones Exteriores del Japón</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile__num">2004</span>
+          <span class="stat-tile__label">Reconocimiento del Honorable Senado de la Nación Argentina</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile__num">APN · UNICIN</span>
+          <span class="stat-tile__label">Representación oficial argentina en la red panamericana</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Misión y Visión -->
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Propósito</span>
+          <h2 class="section-title">Misión y Visión</h2>
+        </div>
+      </div>
+
+      <div class="split-grid split-grid--equal">
+        <article class="info-panel">
+          <span class="badge badge--blue" style="margin-bottom: 0.75rem;">Misión</span>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.85rem;">
+            Cuatro ejes al servicio de la comunidad
+          </h3>
+          <ul class="prose" style="margin: 0; padding-left: 1.25rem;">
+            {missionAxes.map((axis) => <li>{axis}</li>)}
+          </ul>
+        </article>
+
+        <article class="info-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="badge badge--red" style="margin-bottom: 0.75rem;">Visión</span>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.85rem;">
+              Referente de integración nikkei y cultura japonesa
+            </h3>
+            <p style="color: var(--ink-secondary); line-height: 1.7;">
+              Consolidarse como un espacio referente, abierto y participativo que articule la herencia
+              cultural japonesa con los desafíos contemporáneos de la sociedad argentina, formando
+              nuevas generaciones comprometidas con el bien común y la fraternidad panamericana.
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
+            <a href="/comision-directiva" class="btn btn--navy">Ver Comisión Directiva</a>
+            <a href="/relaciones-internacionales" class="btn btn--outline">
+              Relaciones Internacionales
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Los 7 Valores Institucionales -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Principios Rectores</span>
+          <h2 class="section-title">Nuestros 7 valores institucionales</h2>
+          <p class="section-lead">
+            Pilares éticos heredados de la tradición nikkei que guían nuestras actividades
+            formativas, culturales y deportivas.
+          </p>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        {values.map((v) => (
+          <article class="value-card">
+            <span class="value-card__kanji" aria-hidden="true" lang="ja">{v.kanji}</span>
+            <h3 class="value-card__title">{v.title}</h3>
+            <p class="value-card__desc">{v.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

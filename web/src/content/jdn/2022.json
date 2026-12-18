@@ -1,0 +1,18 @@
+{
+  "year": 2022,
+  "edition_roman": "XXXVII",
+  "is_current": false,
+  "title": "XXXVII Joven Destacado Nikkei",
+  "description": "Edición 2022 del reconocimiento anual otorgado por el Centro Nikkei Argentino al mérito y compromiso en distintas disciplinas.",
+  "contact_email": "jdn@centronikkei.org.ar",
+  "banner_image_url": "/media/images/home/banner-jdn-2022.png",
+  "laureates": [],
+  "photos": [
+    { "src": "/media/images/jdn/2022/jdn-2022-01.jpg", "caption": "Ceremonia Joven Destacado Nikkei 2022 — Foto 1" },
+    { "src": "/media/images/jdn/2022/jdn-2022-02.jpg", "caption": "Ceremonia Joven Destacado Nikkei 2022 — Foto 2" },
+    { "src": "/media/images/jdn/2022/jdn-2022-03.jpg", "caption": "Ceremonia Joven Destacado Nikkei 2022 — Foto 3" },
+    { "src": "/media/images/jdn/2022/jdn-2022-04.jpg", "caption": "Ceremonia Joven Destacado Nikkei 2022 — Foto 4" },
+    { "src": "/media/images/jdn/2022/jdn-2022-05.jpg", "caption": "Ceremonia Joven Destacado Nikkei 2022 — Foto 5" },
+    { "src": "/media/images/jdn/2022/jdn-2022-06.jpg", "caption": "Ceremonia Joven Destacado Nikkei 2022 — Foto 6" }
+  ]
+}

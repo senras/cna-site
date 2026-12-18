@@ -331,6 +331,19 @@ content:
             label: Nombre completo o Institución
             type: string
             required: true
+      - name: photos
+        label: Galería fotográfica de la edición
+        description: Fotografías de la ceremonia de entrega de premios JDN de este año.
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Fotografía
+            type: image
+            required: true
+          - name: caption
+            label: Epígrafe o descripción
+            type: string
 
   # ----------------------------------------------------------------------------
   # 5. GALERÍA DE FOTOS (Colección JSON)

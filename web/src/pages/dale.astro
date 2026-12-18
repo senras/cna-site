@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+---
+
+<BaseLayout
+  title="DALE! · Intercambio Juvenil Internacional"
+  description="Programa vivencial internacional de liderazgo e identidad organizado por la comisión juvenil del Centro Nikkei Argentino para jóvenes de 18 a 35 años."
+  ogImage="/media/images/archivo-wp/banners/banner-relaciones-dale.jpg"
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span>{' '}
+        <span>Programas</span> <span aria-hidden="true">/</span>{' '}
+        <span>DALE! Intercambio Juvenil</span>
+      </nav>
+      <span class="eyebrow">Liderazgo Juvenil · 18 a 35 años</span>
+      <h1 class="section-title">DALE! · Intercambio Juvenil Internacional</h1>
+      <p class="section-lead">
+        Espacio de aprendizaje vivencial organizado por la comisión juvenil del Centro Nikkei
+        Argentino para potenciar el liderazgo, el trabajo en equipo y los lazos panamericanos.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container split-grid">
+      <div class="prose">
+        <h2 style="margin-top: 0;">¿Qué es DALE!?</h2>
+        <p>
+          <strong>DALE!</strong> es el programa internacional de intercambio y formación juvenil del{' '}
+          <strong>Centro Nikkei Argentino</strong>. Reúne a jóvenes de distintas provincias
+          argentinas y delegaciones de países hermanos de Latinoamérica en una convivencia intensiva
+          orientada al autoconocimiento, la identidad y el compromiso comunitario.
+        </p>
+
+        <h3>Nuestra misión y metodología</h3>
+        <p>
+          A través de una metodología de <strong>aprendizaje vivencial</strong> guiada por un equipo
+          de facilitadores, cada edición propone dinámicas grupales, desafíos colaborativos y
+          espacios de reflexión que inspiran a los participantes a convertirse en agentes activos
+          dentro de sus instituciones y comunidades locales.
+        </p>
+        <p>
+          DALE! forma parte de la red latinoamericana de encuentros juveniles nikkei junto a{' '}
+          <em>Movimente</em> (Brasil), <em>Fénix</em> (Paraguay), <em>Lidercambio</em> (Perú) y{' '}
+          <em>Vibrajoven</em> (México).
+        </p>
+      </div>
+
+      <aside class="info-panel info-panel--accent">
+        <span class="badge badge--solid-red" style="margin-bottom: 0.65rem;">
+          Requisitos para Participar
+        </span>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.75rem;">¿Quiénes pueden postularse?</h3>
+        <ul style="padding-left: 1.2rem; margin-bottom: 1.35rem; color: var(--ink-primary); display: grid; gap: 0.45rem; font-size: var(--text-sm);">
+          <li>Tener entre <strong>18 y 35 años</strong> de edad.</li>
+          <li>Contar con el <strong>aval de una institución Nikkei</strong> local o regional.</li>
+          <li>Tener plena disposición para integrarse y vivir la experiencia grupal completa.</li>
+        </ul>
+
+        <div style="border-top: 1px solid var(--border-hairline); padding-top: 1.1rem;">
+          <strong style="display: block; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--cna-navy); margin-bottom: 0.5rem;">
+            Canales propios de DALE!
+          </strong>
+          <div class="contact-card__actions" style="margin-top: 0; margin-bottom: 0.9rem;">
+            <code class="contact-email-code">interdale@centronikkei.org.ar</code>
+            <a href="mailto:interdale@centronikkei.org.ar" class="btn btn--navy" style="padding: 0.4rem 0.8rem;">
+              Escribir
+            </a>
+            <button
+              type="button"
+              class="btn btn--outline"
+              style="padding: 0.4rem 0.8rem;"
+              data-copy-email="interdale@centronikkei.org.ar"
+              data-label="Copiar"
+            >
+              Copiar
+            </button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <a
+              href="https://www.instagram.com/inter.dale"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+              style="padding: 0.35rem 0.75rem; font-size: var(--text-xs);"
+            >
+              Instagram @inter.dale ↗
+            </a>
+            <a
+              href="https://www.facebook.com/interdale"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+              style="padding: 0.35rem 0.75rem; font-size: var(--text-xs);"
+            >
+              Facebook /interdale ↗
+            </a>
+            <a
+              href="https://twitter.com/InterDALE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+              style="padding: 0.35rem 0.75rem; font-size: var(--text-xs);"
+            >
+              X @InterDALE ↗
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Video Oficial DALE! con carga diferida lite-youtube -->
+  <section class="section section--paper">
+    <div class="container container--narrow">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Experiencia Vivencial</span>
+          <h2 class="section-title">Un desafío te espera</h2>
+        </div>
+      </div>
+
+      <VideoEmbed
+        youtubeId="5oWiSfPfG0I"
+        title="Video Oficial DALE! — Intercambio Juvenil Internacional CNA"
+        posterUrl="/media/videos/thumbnails/dale-intercambio.jpg"
+      />
+    </div>
+  </section>
+</BaseLayout>

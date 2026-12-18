@@ -3,7 +3,7 @@
   "edition_roman": "XXXIX",
   "is_current": true,
   "title": "XXXIX Joven Destacado Nikkei",
-  "description": "Reconocimiento anual del Centro Nikkei Argentino en las áreas de Arte y Cultura, Deportes, Emprendedores y Profesionales.",
+  "description": "Reconocimiento anual del Centro Nikkei Argentino a jóvenes e instituciones de la colectividad japonesa que realizan un aporte sobresaliente a la sociedad argentina en Arte y Cultura, Deportes, Emprendedores, Ciencia y Profesionales.",
   "registration_url": "https://forms.gle/d12bmPpPbEw7Upyq6",
   "contact_email": "jdn@centronikkei.org.ar",
   "banner_image_url": "/media/images/jdn/jdn-2024-membrete.png",
@@ -16,5 +16,14 @@
     { "area": "Área Emprendedores", "name": "Adrián Pablo Asato (Destacado 2023)" },
     { "area": "Área Emprendedores", "name": "Tayaki Brothers (Destacado 2023)" },
     { "area": "Mención Especial", "name": "Tomás Santillán (Destacado 2023)" }
+  ],
+  "photos": [
+    { "src": "/media/images/jdn/2024/jdn-2024-01.jpeg", "caption": "Ceremonia Joven Destacado Nikkei 2024 — Foto 1" },
+    { "src": "/media/images/jdn/2024/jdn-2024-02.jpeg", "caption": "Ceremonia Joven Destacado Nikkei 2024 — Foto 2" },
+    { "src": "/media/images/jdn/2024/jdn-2024-03.jpeg", "caption": "Ceremonia Joven Destacado Nikkei 2024 — Foto 3" },
+    { "src": "/media/images/jdn/2024/jdn-2024-04.jpeg", "caption": "Ceremonia Joven Destacado Nikkei 2024 — Foto 4" },
+    { "src": "/media/images/jdn/2024/jdn-2024-05.jpeg", "caption": "Ceremonia Joven Destacado Nikkei 2024 — Foto 5" },
+    { "src": "/media/images/jdn/2024/jdn-2024-06.jpeg", "caption": "Ceremonia Joven Destacado Nikkei 2024 — Foto 6" },
+    { "src": "/media/images/jdn/2024/jdn-2024-07.jpeg", "caption": "Ceremonia Joven Destacado Nikkei 2024 — Foto 7" }
   ]
 }

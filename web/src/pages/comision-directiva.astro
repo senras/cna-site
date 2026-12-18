@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderBanner from '../components/PlaceholderBanner.astro';
+import { getBoardTerms } from '../lib/content.js';
+
+const terms = await getBoardTerms();
+const currentTerm = terms.find((t) => t.is_current) || terms[0];
+const pastTerms = terms.filter((t) => t !== currentTerm);
+
+const executiveRoles = new Set([
+  'Presidente',
+  'Presidenta',
+  'Vicepresidente',
+  'Vicepresidenta',
+  'Secretario',
+  'Secretaria',
+  'Pro-Secretario',
+  'Pro-Secretaria',
+  'Tesorero',
+  'Tesorera',
+  'Pro-Tesorero',
+  'Pro-Tesorera',
+]);
+
+const directivaMembers = (currentTerm?.members || []).filter((m) => m.group !== 'revisora');
+const revisoraMembers = (currentTerm?.members || []).filter((m) => m.group === 'revisora');
+---
+
+<BaseLayout
+  title="Comisión Directiva"
+  description="Autoridades vigentes, vocales y Comisión Revisora de Cuentas del Centro Nikkei Argentino."
+  ogImage={currentTerm?.group_photo_url || '/media/images/blog/comision-directiva-2019-2021.jpg'}
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span>{' '}
+        <a href="/cna">Institucional</a> <span aria-hidden="true">/</span>{' '}
+        <span>Comisión Directiva</span>
+      </nav>
+      <span class="eyebrow">Autoridades Institucionales</span>
+      <h1 class="section-title">Comisión Directiva</h1>
+      <p class="section-lead">
+        Nómina de autoridades y órgano de fiscalización que conducen <em>ad honorem</em> las
+        actividades del Centro Nikkei Argentino.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      {currentTerm?.needs_update_notice && (
+        <PlaceholderBanner
+          message={`Nómina registrada correspondiente al período ${currentTerm.period_label}. Podés actualizar el mandato vigente y sus integrantes desde Pages CMS (sección "Comisión Directiva").`}
+        />
+      )}
+
+      {currentTerm && (
+        <>
+          <div class="section-header">
+            <div>
+              <span class="badge badge--blue" style="margin-bottom: 0.45rem;">
+                Período {currentTerm.period_label}
+              </span>
+              <h2 class="section-title">Mesa Ejecutiva y Vocales</h2>
+            </div>
+          </div>
+
+          {currentTerm.group_photo_url && (
+            <figure class="media-frame" style="max-width: 860px; margin-bottom: 2.25rem;">
+              <img
+                src={currentTerm.group_photo_url}
+                alt={`Comisión Directiva del Centro Nikkei Argentino — Período ${currentTerm.period_label}`}
+              />
+              <figcaption>
+                Integrantes de la Comisión Directiva del Centro Nikkei Argentino (Período{' '}
+                {currentTerm.period_label}).
+              </figcaption>
+            </figure>
+          )}
+
+          <div class="board-grid">
+            {directivaMembers.map((member) => (
+              <article
+                class:list={[
+                  'board-member',
+                  { 'board-member--highlight': executiveRoles.has(member.role) },
+                ]}
+              >
+                <span class="board-member__role">{member.role}</span>
+                <span class="board-member__name">{member.full_name}</span>
+              </article>
+            ))}
+          </div>
+
+          {revisoraMembers.length > 0 && (
+            <div style="margin-top: 3rem;">
+              <div class="section-header">
+                <div>
+                  <span class="eyebrow">Órgano de Fiscalización</span>
+                  <h2 class="section-title">Comisión Revisora de Cuentas</h2>
+                </div>
+              </div>
+
+              <div class="board-grid">
+                {revisoraMembers.map((member) => (
+                  <article class="board-member">
+                    <span class="board-member__role">{member.role}</span>
+                    <span class="board-member__name">{member.full_name}</span>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      {pastTerms.length > 0 && (
+        <div style="margin-top: 3.5rem;">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Archivo Institucional</span>
+              <h2 class="section-title">Mandatos anteriores</h2>
+            </div>
+          </div>
+
+          {pastTerms.map((term) => (
+            <details class="info-panel" style="margin-bottom: 1rem;">
+              <summary style="cursor: pointer; font-weight: 700; color: var(--cna-navy);">
+                Período {term.period_label} ({term.members.length} integrantes)
+              </summary>
+              <div class="board-grid" style="margin-top: 1.15rem;">
+                {term.members.map((m) => (
+                  <div class="board-member">
+                    <span class="board-member__role">{m.role}</span>
+                    <span class="board-member__name">{m.full_name}</span>
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

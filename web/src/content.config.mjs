@@ -51,6 +51,14 @@ const jdn = defineCollection({
         })
       )
       .default([]),
+    photos: z
+      .array(
+        z.object({
+          src: z.string(),
+          caption: z.string().default(''),
+        })
+      )
+      .default([]),
   }),
 });
 

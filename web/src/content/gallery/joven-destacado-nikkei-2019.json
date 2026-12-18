@@ -1,0 +1,13 @@
+{
+  "slug": "joven-destacado-nikkei-2019",
+  "title": "Joven Destacado Nikkei 2019",
+  "year": 2019,
+  "sort": 3,
+  "photos": [
+    { "src": "/media/images/galeria/joven-destacado-nikkei-2019/jdn-2019-01.jpg", "caption": "Joven Destacado Nikkei 2019 — Foto 1" },
+    { "src": "/media/images/galeria/joven-destacado-nikkei-2019/jdn-2019-02.jpg", "caption": "Joven Destacado Nikkei 2019 — Foto 2" },
+    { "src": "/media/images/galeria/joven-destacado-nikkei-2019/jdn-2019-03.jpg", "caption": "Joven Destacado Nikkei 2019 — Foto 3" },
+    { "src": "/media/images/galeria/joven-destacado-nikkei-2019/jdn-2019-04.jpg", "caption": "Joven Destacado Nikkei 2019 — Foto 4" },
+    { "src": "/media/images/galeria/joven-destacado-nikkei-2019/jdn-2019-05.jpg", "caption": "Joven Destacado Nikkei 2019 — Foto 5" }
+  ]
+}

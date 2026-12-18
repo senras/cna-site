@@ -1,0 +1,12 @@
+{
+  "slug": "concurso-oratoria-2018",
+  "title": "Concurso de Oratoria 2018",
+  "year": 2018,
+  "sort": 5,
+  "photos": [
+    { "src": "/media/images/galeria/concurso-oratoria-2018/oratoria-2018-01.jpg", "caption": "Concurso de Oratoria 2018 — Foto 1" },
+    { "src": "/media/images/galeria/concurso-oratoria-2018/oratoria-2018-02.jpg", "caption": "Concurso de Oratoria 2018 — Foto 2" },
+    { "src": "/media/images/galeria/concurso-oratoria-2018/oratoria-2018-03.jpg", "caption": "Concurso de Oratoria 2018 — Foto 3" },
+    { "src": "/media/images/galeria/concurso-oratoria-2018/oratoria-2018-04.jpg", "caption": "Concurso de Oratoria 2018 — Foto 4" }
+  ]
+}

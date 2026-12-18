@@ -1,0 +1,13 @@
+{
+  "slug": "confraternidad-chile-2018",
+  "title": "Confraternidad Chile 2018",
+  "year": 2018,
+  "sort": 6,
+  "photos": [
+    { "src": "/media/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-01.jpg", "caption": "Confraternidad Chile 2018 — Foto 1" },
+    { "src": "/media/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-02.jpg", "caption": "Confraternidad Chile 2018 — Foto 2" },
+    { "src": "/media/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-03.jpg", "caption": "Confraternidad Chile 2018 — Foto 3" },
+    { "src": "/media/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-04.jpg", "caption": "Confraternidad Chile 2018 — Foto 4" },
+    { "src": "/media/images/galeria/confraternidad-chile-2018/confraternidad-chile-2018-05.jpg", "caption": "Confraternidad Chile 2018 — Foto 5" }
+  ]
+}

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCard from '../components/ContactCard.astro';
+import { getContactDirectory, getSiteSettings } from '../lib/content.js';
+
+const [contacts, settings] = await Promise.all([getContactDirectory(), getSiteSettings()]);
+---
+
+<BaseLayout
+  title="Contacto y Sede"
+  description="Comunicate directamente con cada área del Centro Nikkei Argentino o acercate a nuestra sede en Bulnes 841, Almagro, Buenos Aires."
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>Contacto</span>
+      </nav>
+      <span class="eyebrow">Canales de Atención</span>
+      <h1 class="section-title">Contacto y sede institucional</h1>
+      <p class="section-lead">
+        Escribinos directamente al correo electrónico del área correspondiente, comunicate por
+        WhatsApp o coordiná tu visita a nuestra sede en Almagro.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container contact-layout">
+      <!-- Columna izquierda: Directorio de correos por área -->
+      <div>
+        <h2 style="font-size: var(--text-xl); margin-bottom: 1rem;">
+          Directorio de correos por área
+        </h2>
+        <div class="contact-cards">
+          {contacts.map((item) => <ContactCard item={item} />)}
+        </div>
+
+        <div class="info-panel info-panel--paper" style="margin-top: 1.5rem;">
+          <strong style="display: block; font-size: var(--text-sm); color: var(--cna-navy); margin-bottom: 0.65rem;">
+            Redes sociales oficiales del CNA
+          </strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            {settings.facebook_url && (
+              <a
+                href={settings.facebook_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline"
+                style="padding: 0.4rem 0.85rem;"
+              >
+                Facebook ↗
+              </a>
+            )}
+            {settings.instagram_url && (
+              <a
+                href={settings.instagram_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline"
+                style="padding: 0.4rem 0.85rem;"
+              >
+                Instagram ↗
+              </a>
+            )}
+            {settings.twitter_url && (
+              <a
+                href={settings.twitter_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline"
+                style="padding: 0.4rem 0.85rem;"
+              >
+                X / Twitter ↗
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Sede, horarios, teléfono, WhatsApp y mapa -->
+      <aside class="info-panel">
+        <span class="badge badge--blue" style="margin-bottom: 0.65rem;">Sede Buenos Aires</span>
+        <h2 style="font-size: 1.35rem; margin-bottom: 0.75rem;">{settings.site_name}</h2>
+
+        <dl style="display: grid; gap: 0.85rem; font-size: var(--text-sm); margin-bottom: 1.25rem;">
+          <div>
+            <dt style="font-weight: 700; color: var(--cna-navy);">Dirección</dt>
+            <dd style="margin: 0; color: var(--ink-secondary);">{settings.address}</dd>
+          </div>
+          <div>
+            <dt style="font-weight: 700; color: var(--cna-navy);">Días y horarios de atención</dt>
+            <dd style="margin: 0; color: var(--ink-secondary);">{settings.office_hours}</dd>
+          </div>
+          <div>
+            <dt style="font-weight: 700; color: var(--cna-navy);">Teléfono / Fax</dt>
+            <dd style="margin: 0;">
+              <a
+                href={settings.phone_href || `tel:${settings.phone}`}
+                style="color: var(--cna-blue); font-weight: 600;"
+              >
+                {settings.phone}
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        {settings.whatsapp_url && (
+          <a
+            href={settings.whatsapp_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp"
+            style="width: 100%;"
+          >
+            Escribir por WhatsApp ({settings.whatsapp_number})
+          </a>
+        )}
+
+        {settings.maps_embed_url && (
+          <iframe
+            class="map-frame"
+            src={settings.maps_embed_url}
+            title={`Ubicación de ${settings.site_name} en Google Maps`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        )}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

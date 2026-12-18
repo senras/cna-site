@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import { getGalleryAlbums } from '../lib/content.js';
+
+const albums = await getGalleryAlbums();
+const years = [...new Set(albums.map((a) => String(a.year)))].sort((a, b) => Number(b) - Number(a));
+---
+
+<BaseLayout
+  title="Galería Fotográfica"
+  description="Archivo fotográfico de actividades culturales, concursos de oratoria, premiaciones JDN y encuentros deportivos del Centro Nikkei Argentino."
+  ogImage="/media/images/galeria/concurso-oratoria-2019/oratoria-2019-01.jpg"
+>
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>Galería</span>
+      </nav>
+      <span class="eyebrow">Archivo Visual</span>
+      <h1 class="section-title">Galería fotográfica</h1>
+      <p class="section-lead">
+        Registro de certámenes culturales, cierres de cursos, ceremonias de premiación y
+        delegaciones internacionales del Centro Nikkei Argentino. Hacé clic en cualquier imagen
+        para ampliarla.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      {years.length > 1 && (
+        <div class="filter-pills" role="toolbar" aria-label="Filtrar álbumes por año">
+          <button
+            type="button"
+            class="filter-pill is-active"
+            data-year-filter="all"
+            aria-pressed="true"
+          >
+            Todos los años ({albums.length})
+          </button>
+          {years.map((year) => {
+            const count = albums.filter((a) => String(a.year) === year).length;
+            return (
+              <button
+                type="button"
+                class="filter-pill"
+                data-year-filter={year}
+                aria-pressed="false"
+              >
+                {year} ({count})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div id="albums-container">
+        {albums.map((album) => (
+          <section class="album-block" data-album-year={String(album.year)}>
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+              <h2 style="font-size: var(--text-xl);">
+                {album.title}
+              </h2>
+              <span class="badge badge--blue">
+                {album.year} · {album.photos.length} fotos
+              </span>
+            </div>
+
+            <GalleryGrid group={`album-${album.slug}`} photos={album.photos} />
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const yearBtns = document.querySelectorAll('[data-year-filter]');
+  const albumBlocks = document.querySelectorAll('#albums-container > [data-album-year]');
+
+  yearBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetYear = btn.getAttribute('data-year-filter');
+
+      yearBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      albumBlocks.forEach((block) => {
+        const match = targetYear === 'all' || block.getAttribute('data-album-year') === targetYear;
+        (block as HTMLElement).hidden = !match;
+      });
+    });
+  });
+</script>
