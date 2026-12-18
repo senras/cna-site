@@ -13,7 +13,7 @@ Toda la documentación de relevamiento, diseño y arquitectura se encuentra en [
 
 - [DOCUMENTO_FUNCIONAL.md](documentacion/DOCUMENTO_FUNCIONAL.md) — Relevamiento funcional e inventario completo del sitio anterior (`centronikkei.org.ar`).
 - [sistema_diseno_wireframes.md](documentacion/sistema_diseno_wireframes.md) — Principios de diseño "Nikkei Contemporáneo", tokens CSS, componentes y wireframes.
-- [plan_arquitectura.md](documentacion/plan_arquitectura.md) — Documento original de arquitectura y checklist de migración de dominio.
+- [plan_arquitectura.md](documentacion/plan_arquitectura.md) — Arquitectura estática (Astro 5 SSG + Pages CMS + CI/CD), modelo de contenidos, seguridad y checklist de migración de dominio.
 
 ---
 

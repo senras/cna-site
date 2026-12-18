@@ -1,10 +1,13 @@
 # Plan de Arquitectura — Nuevo Sitio Web Centro Nikkei Argentino (CNA)
 
 **Proyecto:** Rediseño y modernización de `centronikkei.org.ar`  
-**Documentos relacionados:**
+**Arquitectura vigente:** Sitio 100% Estático (**Astro 5 SSG**) + Gestión de Contenidos basada en Git (**Pages CMS**)  
+**Documentos y archivos relacionados:**
 - Relevamiento funcional e inventario actual: [DOCUMENTO_FUNCIONAL.md](DOCUMENTO_FUNCIONAL.md)
 - Sistema de diseño y wireframes: [sistema_diseno_wireframes.md](sistema_diseno_wireframes.md)
-- Catálogo de recursos descargados: [src/manifest.json](src/manifest.json)
+- Configuración del panel autoadministrable: [../.pages.yml](../.pages.yml)
+- Pipeline de compilación y despliegue continuo: [../.github/workflows/deploy.yml](../.github/workflows/deploy.yml)
+- Catálogo de recursos descargados: [../src/manifest.json](../src/manifest.json)
 
 ---
 
@@ -12,53 +15,60 @@
 
 | Dimensión | Decisión Acordada |
 |---|---|
-| **Objetivo Fase 1** | Renovar la imagen institucional y habilitar un módulo propio de **Novedades** para difundir actividades del CNA al público. |
-| **Objetivo Fase 2** | Sumar flujos de captación (preinscripción a cursos y postulaciones a eventos como JDN/DALE!/CONFRA). |
-| **Secciones** | Mantener inicialmente todas las secciones actuales (Inicio, CNA, Comisión Directiva, Relaciones Internacionales, Cursos, CONFRA, JDN, DALE!, Noticias, Galería y Contacto) para luego evaluar fusiones o depuraciones. |
-| **Contenidos iniciales** | Sembrar el sitio con los textos y recursos relevados, dejando campos/avisos claramente editables para cargar datos actualizados cuando el CNA los provea. |
-| **Idiomas (i18n)** | Lanzamiento inicial en **Español (`es`)**, con base de datos y enrutamiento preparados para sumar **Inglés (`en`)** y **Japonés (`ja`)** en Fase 3. |
-| **Administración** | Autoadministrable por miembros no técnicos del CNA (roles diferenciados para cargar novedades, galerías, cursos, autoridades y ediciones de JDN). |
-| **Contacto** | Directorio claro de correos por área (`mailto:` + copiar al portapapeles), WhatsApp, teléfono, horarios de sede y mapa. **Sin formulario de contacto** en Fase 1 (sin dependencia de SMTP ni anti-spam). |
-| **Stack preferido** | Lo más cercano posible a **HTML, CSS y JavaScript Vanilla puro**, sin frameworks frontend pesados. |
-| **Infraestructura** | **VPS propio** alojando aplicación + base de datos, con migración posterior del dominio `centronikkei.org.ar`. |
+| **Objetivo Fase 1** | Renovar la imagen institucional y habilitar un módulo propio de **Novedades** (tarjetas de portada + artículos completos con imágenes intercaladas) para difundir actividades del CNA al público. |
+| **Objetivo Fase 2** | Sumar flujos de captación (preinscripción a cursos y postulaciones a eventos como JDN/DALE!/CONFRA mediante formularios externos o endpoints livianos sin recargar el sitio institucional). |
+| **Frecuencia de actualización** | Baja (~1 actualización o novedad nueva por mes), lo que vuelve innecesario mantener motores de base de datos y servidores de CMS encendidos las 24 hs. |
+| **Secciones** | Mantener todas las secciones institucionales (Inicio, CNA, Comisión Directiva, Relaciones Internacionales, Cursos, CONFRA, JDN, DALE!, Noticias, Galería y Contacto). |
+| **Contenidos iniciales** | Sembrar el repositorio con los textos, datos estructurados y medios relevados en archivos Markdown y JSON versionados en Git. |
+| **Idiomas (i18n)** | Lanzamiento inicial en **Español (`es`)**, con campo `locale` y enrutamiento preparados para sumar **Inglés (`en`)** y **Japonés (`ja`)** en Fase 3. |
+| **Administración** | Autoadministrable tanto por **integrantes no técnicos del CNA** (mediante **Pages CMS** con ingreso por correo electrónico, sin requerir cuenta de GitHub) como desde código/Git por el equipo técnico. |
+| **Contacto** | Directorio claro de correos por área (`mailto:` + botón copiar), WhatsApp, teléfono, horarios de sede y mapa. **Sin formulario de contacto** en Fase 1 (sin dependencia de SMTP ni anti-spam). |
+| **Stack Frontend** | **Astro 5 en modo estático (SSG)** generando **HTML semántico + CSS Vanilla + JavaScript Vanilla puro**, sin frameworks JS pesados en el cliente. |
+| **Infraestructura** | **0% backend en ejecución:** archivos estáticos servidos directamente por **Caddy 2** (`file_server`) en el VPS compartido existente o mediante CDN gratuita (**Cloudflare Pages**). |
 
 ---
 
 ## 2. Arquitectura Tecnológica Seleccionada
 
-### Stack: **Astro + Directus + PostgreSQL + Caddy** (Docker Compose en VPS)
+### Stack: **Astro 5 (SSG) + Pages CMS + GitHub + Caddy 2 / Cloudflare Pages**
 
 ```mermaid
 flowchart LR
-    User["Visitante / Editor CNA"] -->|HTTPS 443| Caddy["Caddy 2 (Reverse Proxy + SSL Let's Encrypt)"]
-
-    subgraph VPS["VPS (Docker Compose - Red Interna Privada)"]
-        Caddy -->|centronikkei.org.ar| Astro["Astro SSR (Node.js :4321)\nHTML + Vanilla CSS + Vanilla JS"]
-        Caddy -->|admin.centronikkei.org.ar| Directus["Directus CMS (:8055)\nPanel Admin + REST API + Optimización Imágenes"]
-        Astro -->|REST API interna HTTP| Directus
-        Directus -->|SQL| PG[("PostgreSQL 16\nBase de Datos")]
-        Directus --> Vol[("Volumen Persistente\ndirectus_uploads")]
+    subgraph Flujo_Editorial["Flujo Editorial (~1 vez al mes)"]
+        Editor["Integrante CNA\n(Login por Email)"] -->|Formulario visual en español| PagesCMS["Pages CMS\n(app.pagescms.org)"]
+        Dev["Desarrollador\n(VS Code / Terminal)"] -->|git push| Repo[("Repositorio GitHub\nMarkdown + JSON + /media")]
+        PagesCMS -->|Commit automático vía API| Repo
+        Repo -->|Dispara push en main| GHA["GitHub Actions\n(astro build -> web/dist)"]
     end
 
-    Astro -.->|Embeds diferidos lite-youtube| YT["YouTube"]
-    Astro -.->|Embed iframe| Maps["Google Maps"]
+    subgraph Produccion["Producción Pública (0 MB RAM de Backend)"]
+        GHA -->|rsync sobre SSH o Deploy CDN| StaticHost["Caddy 2 file_server (/srv/cna-site)\no Cloudflare Pages"]
+        Visitor["Visitante Web"] -->|HTTPS 443| StaticHost
+    end
+
+    Visitor -.->|Carga diferida al hacer clic| YT["YouTube (lite-youtube)"]
+    Visitor -.->|Iframe diferido| Maps["Google Maps"]
 ```
 
-### Por qué este stack encaja con tus requisitos
-1. **Astro (Frontend — lo más cercano a Vanilla JS):**
-   - Los componentes `.astro` son esencialmente **HTML semántico + CSS estándar + `<script>` en JavaScript Vanilla puro** (sin React, Vue ni estado complejo).
-   - Envía **0 KB de JavaScript** por defecto al navegador; solo se incluye Vanilla JS mínimo y progresivo para interacciones puntuales (menú mobile, lightbox `<dialog>`, filtros de galería/noticias, botón "copiar email", fachada *lite-youtube*).
-   - Renderizado **SSR (`@astrojs/node`)** para que cuando un miembro del CNA publique una noticia en Directus, aparezca **al instante** en el sitio sin tener que recompilar ni redesplegar.
-2. **Directus (CMS Headless + Panel Admin):**
-   - Corre sobre **PostgreSQL nativo** y ofrece un panel visual en español muy intuitivo para miembros del CNA, sin tener que programar un backoffice propio.
-   - Trae **transformación de imágenes integrada** (`/assets/<id>?width=1200&format=webp&quality=80`), **roles y permisos granulares**, **borradores/publicación programada** y **soporte multiidioma nativo** (`translations`) para activar `en` y `ja` más adelante.
-3. **PostgreSQL 16:**
-   - Base de datos relacional robusta, estándar y sencilla de respaldar (`pg_dump`) en el mismo VPS.
-4. **Caddy 2:**
-   - Reverse proxy minimalista que emite y renueva certificados **HTTPS (Let's Encrypt)** automáticamente con una configuración de ~15 líneas, además de comprimir respuestas (gzip/zstd) y cachear cabeceras estáticas.
+### Por qué se adoptó esta arquitectura (en reemplazo de Directus + PostgreSQL)
 
-### Requerimientos estimados del VPS
-- **Mínimo cómodo:** 2 vCPU, **2 GB a 4 GB de RAM** (recomendado 4 GB para operar holgado con transformación de imágenes), 40 GB SSD, Ubuntu 24.04 LTS + Docker Engine + Docker Compose v2.
+1. **Consumo nulo de recursos en el VPS (0 MB RAM de backend):**
+   - Mantener PostgreSQL 16 + Directus 11 + Node SSR activos 24/7 consumía ~700–900 MB de RAM para un sitio cuyo contenido cambia aproximadamente una vez al mes.
+   - Al compilar a archivos estáticos (`HTML/CSS/JS`), el servidor web (**Caddy**) entrega los archivos directamente desde disco con consumo despreciable de memoria y máxima velocidad de respuesta (TTFB inmediato), liberando recursos del VPS para otras aplicaciones.
+2. **Edición colaborativa simple para el CNA + control total en Git:**
+   - **Pages CMS** lee el archivo [`.pages.yml`](../.pages.yml) del repositorio y construye automáticamente un panel web en español con validaciones, textos de ayuda, listas repetibles anidadas (premiados JDN, álbumes de fotos, comisión directiva, videos) y selectores de imágenes y PDFs.
+   - Los integrantes del CNA ingresan con su correo electrónico (*magic link*), **sin necesitar cuenta de GitHub ni conocimientos técnicos**.
+   - En simultáneo, cualquier desarrollador puede editar los mismos archivos `.md` y `.json` localmente con su editor y hacer `git push`.
+3. **Artículos enriquecidos con imágenes intercaladas:**
+   - Cada novedad es un archivo Markdown en `web/src/content/news/*.md` con metadatos de tarjeta (título, fecha, categoría, resumen, imagen de portada) y cuerpo `rich-text`.
+   - Desde la barra visual de Pages CMS se pueden subir e intercalar fotografías en cualquier punto del texto, generando automáticamente tanto la tarjeta en Portada (`/`) como la página individual completa (`/noticias/<slug>`).
+4. **Astro 5 Content Layer (Validación en compilación):**
+   - El esquema definido en [`web/src/content.config.mjs`](../web/src/content.config.mjs) valida tipos y valores por defecto con **Zod** al momento del build, evitando que un campo vacío rompa el diseño público.
+   - Se mantiene **0 KB de frameworks JS en el navegador**: únicamente scripts modulares en Vanilla JS para menú mobile, filtros, lightbox `<dialog>`, botón copiar email y fachada `lite-youtube`.
+
+### Requerimientos en Servidor / Hosting
+- **En el VPS compartido existente:** **0 contenedores adicionales**. Solo una carpeta estática (`/srv/cna-site`, < 50 MB en disco) servida por la instancia actual de Caddy.
+- **Alternativa sin VPS:** Alojamiento 100% gratuito en **Cloudflare Pages** con ancho de banda ilimitado y SSL automático.
 
 ---
 
@@ -66,167 +76,163 @@ flowchart LR
 
 ```text
 cna-site/
-├── DOCUMENTO_FUNCIONAL.md
-├── plan_arquitectura.md
-├── sistema_diseno_wireframes.md
-├── docker-compose.yml              # Orquestación local/producción (caddy, astro, directus, postgres)
-├── Caddyfile                       # Proxy HTTPS para centronikkei.org.ar y admin.centronikkei.org.ar
-├── .env.example                    # Variables de entorno (DB, Directus keys, URLs)
+├── README.md                           # Guía rápida de desarrollo, Pages CMS y despliegue
+├── .pages.yml                          # Esquema completo del panel Pages CMS en español
+├── Caddyfile                           # Configuración Caddy 2 estática (file_server + redirecciones WP)
+├── .env.example                        # Variable SITE_DOMAIN para Caddy
+├── .github/
+│   └── workflows/
+│       └── deploy.yml                  # CI/CD: compila Astro y sincroniza web/dist al VPS por SSH
+├── documentacion/                      # Documentación funcional, visual y arquitectónica
+│   ├── DOCUMENTO_FUNCIONAL.md
+│   ├── plan_arquitectura.md
+│   └── sistema_diseno_wireframes.md
 ├── infra/
-│   ├── scripts/
-│   │   ├── backup.sh               # Cron diario: pg_dump + tar de uploads
-│   │   └── seed-directus.mjs       # Script inicial para cargar textos e imágenes de src/assets/
-│   └── directus/
-│       └── schema-snapshot.yaml    # Snapshot versionado del esquema de colecciones Directus
+│   └── scripts/
+│       └── tunnels.sh                  # Alias opcional para demos con Cloudflare Quick Tunnel
 ├── src/
-│   ├── assets/                     # Recursos descargados del sitio actual (respaldo y seed)
+│   ├── assets/                         # Respaldo original de recursos relevados del sitio anterior
 │   └── manifest.json
-└── web/                            # Aplicación Astro (HTML + Vanilla CSS + Vanilla JS)
-    ├── astro.config.mjs            # output: 'server', adapter: node
+└── web/                                # Aplicación Astro 5 (output: 'static')
+    ├── astro.config.mjs                # Configuración SSG pura (sin adaptador Node SSR)
     ├── package.json
+    ├── public/
+    │   └── media/                      # Imágenes y PDFs públicos gestionados también desde Pages CMS
     └── src/
+        ├── content.config.mjs          # Definición y esquemas Zod de Astro Content Collections
+        ├── content/                    # Fuente de verdad de todos los contenidos del sitio
+        │   ├── news/                   # Artículos de novedades (.md con imágenes intercaladas)
+        │   ├── courses/                # Cursos y talleres (.json por curso)
+        │   ├── jdn/                    # Ediciones anuales Premio JDN (.json por año)
+        │   ├── gallery/                # Álbumes fotográficos (.json por evento)
+        │   ├── board/                  # Períodos de Comisión Directiva (.json por mandato)
+        │   └── singletons/             # Configuraciones únicas (home, settings, contacts, news_categories)
         ├── lib/
-        │   ├── directus.js         # Cliente liviano en Vanilla JS (fetch + helpers de imágenes y caché)
-        │   ├── i18n.js             # Diccionario de UI y resolución de idioma (hoy 'es', listo para 'en'/'ja')
-        │   └── fallback-data.js    # Datos de respaldo para desarrollo offline sin Directus levantado
+        │   ├── content.js              # Capa unificada de consulta de colecciones y singletons locales
+        │   └── i18n.js                 # Formateo de fechas y utilidades de localización
         ├── styles/
-        │   ├── tokens.css          # Variables CSS (colores CNA, tipografía, espaciados, bordes)
-        │   ├── reset.css           # Normalización moderna ligera
-        │   ├── base.css            # Tipografía, contenedores, grilla, utilidades
-        │   └── components.css      # Estilos de componentes reutilizables
-        ├── scripts/                # JS Vanilla puro para el navegador (ES modules)
-        │   ├── nav.js              # Menú mobile offcanvas y dropdowns accesibles
-        │   ├── lightbox.js         # Visor de galería usando <dialog> nativo
-        │   ├── lite-youtube.js     # Carga diferida de embeds YouTube al hacer clic
-        │   └── copy-email.js       # Botón "Copiar" en tarjetas de contacto
+        │   ├── tokens.css              # Design Tokens (paleta CNA, tipografías, radios, sombras)
+        │   ├── reset.css               # Normalización CSS ligera
+        │   ├── base.css                # Ritmo editorial, botones, badges y estilos .prose para artículos
+        │   └── components.css          # Estilos de Header, Bento, tarjetas, grilla y Footer
+        ├── scripts/                    # JavaScript Vanilla puro en el cliente
+        │   ├── nav.js
+        │   ├── lightbox.js
+        │   ├── lite-youtube.js
+        │   └── copy-email.js
         ├── layouts/
-        │   └── BaseLayout.astro    # HTML base, SEO/OpenGraph, Header y Footer globales
+        │   └── BaseLayout.astro        # HTML base, SEO/OpenGraph, JSON-LD, Header y Footer
         ├── components/
         │   ├── Header.astro
         │   ├── Footer.astro
         │   ├── HeroBento.astro
         │   ├── NewsCard.astro
-        │   ├── PinnedNotices.astro # Caja "Destacados" inspirada en Bunkyo
+        │   ├── PinnedNotices.astro
         │   ├── CourseCard.astro
-        │   ├── VideoEmbed.astro    # Fachada lite-youtube con miniatura local/Directus
+        │   ├── VideoEmbed.astro
         │   ├── GalleryGrid.astro
-        │   └── ContactCard.astro
+        │   ├── ContactCard.astro
+        │   └── PlaceholderBanner.astro
         └── pages/
-            ├── index.astro
-            ├── cna.astro
-            ├── comision-directiva.astro
-            ├── relaciones-internacionales.astro
-            ├── cursos.astro
-            ├── confra.astro
-            ├── joven-destacado-nikkei.astro
-            ├── dale.astro
+            ├── index.astro             # Portada principal institucional
             ├── noticias/
-            │   ├── index.astro     # Listado con filtro por categoría y paginación
-            │   └── [slug].astro    # Detalle de novedad
-            ├── galeria.astro       # Álbumes con filtro por año/evento y lightbox
-            ├── contacto.astro      # Directorio de emails, WhatsApp, horarios y mapa
-            └── 404.astro
+            │   ├── index.astro         # Catálogo completo con filtro interactivo por categoría
+            │   └── [slug].astro        # Vista detallada de artículo con imágenes intercaladas
+            └── 404.astro               # Página 404 estática integrada con handle_errors de Caddy
 ```
 
 ---
 
-## 4. Modelo de Datos en Directus (Preparado para Multiidioma)
+## 4. Modelo de Contenidos (Pages CMS + Astro Content Collections)
 
-Todas las colecciones de contenido siguen el patrón nativo de traducciones de Directus (`languages` + `*_translations`). En Fase 1 solo se habilita `es-AR` en la interfaz, pero la estructura ya queda lista para activar `en-US` y `ja-JP` en Fase 3 **sin migrar la base de datos**.
+Toda la estructura editorial está declarada en [`.pages.yml`](../.pages.yml) y validada por [`web/src/content.config.mjs`](../web/src/content.config.mjs).
 
-### 4.1 Tabla de Idiomas (`languages`)
-- `code` (PK: `es`, `en`, `ja`), `name` (`Español`, `English`, `日本語`), `enabled` (`true` para `es`; `false` para `en`/`ja` en Fase 1).
+### 4.1 Secciones Configuradas
 
-### 4.2 Colecciones Principales
-
-| Colección | Tipo | Campos Clave | Campos Traducibles (`*_translations`) |
+| Sección en Pages CMS | Tipo / Formato | Ruta en el Repositorio | Campos Principales |
 |---|---|---|---|
-| `site_settings` | Singleton | `phone`, `whatsapp_number`, `address`, `maps_embed_url`, `facebook_url`, `instagram_url`, `twitter_url`, `primary_email`, `logo`, `favicon` | `office_hours`, `footer_tagline`, `japanese_subtitle` |
-| `home_config` | Singleton | `hero_image`, `hero_cta_url`, `featured_videos` (M2M/JSON: youtube_id, poster), `courses_cta_bg`, `partners` (logos FANA, UNICIN, APN + links) | `hero_title`, `hero_subtitle`, `hero_cta_label`, `courses_cta_title`, `courses_cta_subtitle` |
-| `news_categories` | Colección | `slug` (`institucional`, `cursos`, `jdn`, `confra`, `dale`, `cultura`), `color_token`, `sort` | `name` |
-| `news` *(Novedades)* | Colección | `status` (`draft`/`published`/`archived`), `slug`, `published_at`, `cover_image`, `category` (M2O), `is_pinned` (para caja *Destacados*), `external_link` (opcional) | `title`, `excerpt`, `content` (Rich Text HTML/Markdown) |
-| `institutional_pages` | Colección | `slug` (`cna`, `relaciones-internacionales`, `confra`, `dale`), `hero_image`, `youtube_id` (opcional), `gallery` (M2M), `external_links` (JSON) | `title`, `subtitle`, `content`, `meta_description` |
-| `board_terms` *(Mandatos CD)* | Colección | `period_label` (ej. `2019 – 2021`), `is_current` (boolean), `group_photo`, `members` (O2M: `role`, `full_name`, `group` [`directiva`/`revisora`], `sort`) | `notes` |
-| `courses` | Colección | `slug`, `icon_name`, `image` (opcional), `status` (`active`/`coming_soon`/`paused`), `enrollment_open` (boolean, útil Fase 2), `sort` | `title`, `summary`, `levels`, `modality`, `schedule` |
-| `jdn_editions` | Colección | `year`, `edition_roman` (ej. `XXXIX`), `is_current`, `banner_image`, `registration_url`, `bases_pdf` (archivo), `contact_email`, `gallery` (M2M) | `title`, `description` |
-| `jdn_laureates` | Colección | `edition` (M2O a `jdn_editions` o `year`), `area` (`Arte y Cultura`, `Deportes`, `Emprendedores`, `Profesionales`, `Ciencia y Tecnología`, `Comunicación`, `Institución`, `Mención`), `name`, `sort` | `area_label` (opcional) |
-| `gallery_albums` | Colección | `slug`, `year`, `event_tag`, `cover_image`, `photos` (M2M con `caption`), `sort` | `title`, `description` |
-| `contact_directory` | Colección | `email`, `area_key`, `whatsapp_url` (opcional), `sort`, `active` | `area_name`, `description` |
+| **Noticias y Novedades** (`news`) | Colección Markdown (`yaml-frontmatter`) | `web/src/content/news/*.md` | `status` (`published`/`draft`/`archived`), `published_at`, `title`, `category_slug`, `is_pinned`, `cover_image_url`, `excerpt`, `body` (`rich-text` con imágenes intercaladas), `locale` |
+| **Portada (Inicio)** (`home`) | Archivo único (`json`) | `web/src/content/singletons/home.json` | `hero_badge`, `hero_image_url`, `hero_title`, `hero_subtitle`, `hero_cta_label`, `hero_cta_url`, listas `pillars`, `featured_videos` y `partners` |
+| **Cursos y Talleres** (`courses`) | Colección (`json`) | `web/src/content/courses/*.json` | `status` (`published`/`paused`), `sort`, `title`, `symbol` (Kanji), `levels`, `modality`, `schedule`, `summary` |
+| **Premio JDN** (`jdn`) | Colección (`json`) | `web/src/content/jdn/*.json` | `year`, `edition_roman`, `is_current`, `title`, `description`, `registration_url`, `contact_email`, `banner_image_url`, `bases_pdf_url` (PDF), lista `laureates` (`area` + `name`) |
+| **Galería de Fotos** (`gallery`) | Colección (`json`) | `web/src/content/gallery/*.json` | `title`, `year`, `sort`, lista `photos` (`src` selector visual de imagen + `caption`) |
+| **Comisión Directiva** (`board`) | Colección (`json`) | `web/src/content/board/*.json` | `period_label`, `is_current`, `needs_update_notice`, `group_photo_url`, lista `members` (`role`, `full_name`, `group` [`directiva`/`revisora`]) |
+| **Correos de Contacto** (`contacts`) | Archivo único (`json`) | `web/src/content/singletons/contacts.json` | Lista reordenable `items` (`area_name`, `email`, `description`, `area_key`) |
+| **Datos de Sede y Redes** (`settings`) | Archivo único (`json`) | `web/src/content/singletons/settings.json` | `site_name`, `japanese_subtitle`, `address`, `office_hours`, `phone`, `primary_email`, `whatsapp_number`, `whatsapp_url`, redes sociales, `maps_embed_url`, `logo_url`, `isotipo_url` |
+| **Categorías de Noticias** (`news_categories`) | Archivo único (`json`) | `web/src/content/singletons/news_categories.json` | Lista `items` (`name`, `slug`) |
 
-### 4.3 Roles y Permisos en Directus
-1. **`Administrador` (Desarrollador / Comisión Sistemas):** Acceso total al esquema, usuarios, integraciones y backups.
-2. **`Editor CNA` (Miembros de la Asociación):**
-   - Puede crear, editar y publicar en `news`, `gallery_albums`, `courses`, `jdn_editions`, `jdn_laureates`, `board_terms`, `institutional_pages`, `home_config` y `site_settings`.
-   - Puede subir/organizar imágenes y PDFs en la biblioteca de medios.
-   - **Sin acceso** a modificar esquemas de tablas, permisos, variables técnicas ni eliminar usuarios.
-3. **`Public` (Anónimo / Solo lectura):**
-   - Lectura estrictamente limitada a ítems con `status = published` y archivos públicos.
+### 4.2 Preparación para Multiidioma (Fase 3)
+- Los artículos cuentan con el campo `locale` (`es` activo por defecto; `en` y `ja` previstos).
+- Al ser archivos estáticos en Git, activar `en` y `ja` en Fase 3 solo requerirá habilitar subcarpetas o sufijos de idioma en `web/src/content/` y rutas estáticas `/en/*` y `/ja/*` en Astro, sin migraciones de bases de datos.
+
+### 4.3 Accesos y Permisos Editoriales
+1. **Administrador del Repositorio (GitHub):** Control total sobre el código fuente, [`.pages.yml`](../.pages.yml), workflows de despliegue e invitación/revocación de colaboradores en Pages CMS.
+2. **Colaboradores Editoriales del CNA (Invitados por Email en Pages CMS):**
+   - Ingresan en `https://app.pagescms.org` mediante enlace mágico enviado a su correo (sin cuenta de GitHub).
+   - Solo ven y editan los formularios definidos en `.pages.yml` y la carpeta multimedia `web/public/media/`.
+   - **No tienen acceso** a archivos de código `.astro`, estilos CSS, `Caddyfile` ni configuración del servidor.
+   - Cada cambio queda registrado como un commit en Git, permitiendo auditar o revertir cualquier modificación en un clic.
 
 ---
 
 ## 5. Estrategia de Medios, Videos y SEO
 
-### 5.1 Imágenes
-- Las **55 imágenes activas** y piezas útiles de `src/assets/images/` se cargarán en Directus mediante script de *seed* inicial.
-- Astro solicitará las imágenes a Directus con parámetros de redimensionamiento y compresión automática (`format=webp&width=800&quality=80`, `srcset` responsivo) y `loading="lazy"` fuera del *above-the-fold*.
-- *Nota:* Los archivos originales descargados en `src/assets/videos/*.mp4` (especialmente los de 349 MB y 906 MB) **no deben subirse al servidor web ni a Git**; se conservan localmente como respaldo/edición.
+### 5.1 Imágenes y Documentos PDF
+- Todos los recursos públicos residen en `web/public/media/` y se sirven bajo `/media/*` con cabeceras de caché larga (`Cache-Control: public, max-age=31536000, immutable` en Caddy).
+- En `.pages.yml`, `media` apunta a `input: web/public/media` y `output: /media`, por lo que cualquier foto o PDF subido desde el panel o insertado en medio de una noticia queda disponible de inmediato con rutas relativas limpias.
+- Los videos `.mp4` pesados de archivo histórico en `src/assets/videos/*.mp4` están excluidos en `.gitignore` para mantener el repositorio liviano y ágil.
 
-### 5.2 Videos (YouTube con carga diferida)
-- En el sitio público se utilizará un componente ligero `<VideoEmbed />` + Vanilla JS (`lite-youtube.js`):
-  - Muestra la miniatura en JPG/WebP (`src/assets/videos/thumbnails/` cargadas en Directus) + botón de reproducción accesible.
-  - Recién al hacer clic reemplaza la fachada por el `<iframe>` de `youtube-nocookie.com/embed/<id>?autoplay=1`.
-  - Beneficio: **0 KB de scripts de YouTube** en la carga inicial y máxima puntuación en Core Web Vitals.
+### 5.2 Videos Institucionales (`lite-youtube`)
+- El componente `<VideoEmbed />` junto con `lite-youtube.js` renderiza únicamente la imagen miniatura local y el botón de reproducción accesible.
+- Recién cuando el visitante hace clic se inserta el `<iframe>` de `youtube-nocookie.com`, logrando **0 KB de scripts externos de YouTube** en la carga inicial.
 
-### 5.3 SEO y Redirecciones desde el WordPress Actual
-- **Preservación de URLs:** Todas las rutas en español actuales (`/cna/`, `/comision-directiva/`, `/relaciones-internacionales/`, `/cursos/`, `/confra/`, `/joven-destacado-nikkei/`, `/dale/`, `/noticias/`, `/galeria/`, `/contacto/`) se mantienen idénticas para no perder posicionamiento ni enlaces externos existentes.
-- **Redirecciones `301` en Caddy/Astro:**
-  - `/2021/06/17/comision-directiva/` → `/comision-directiva/`
-  - Antiguas rutas `/en/*`, `/ja/*`, `/pt/*` → temporalmente `302` a su equivalente en español hasta activar Fase 3 (evitando errores 404).
-- **Metadatos dinámicos:** `<title>`, `meta description`, Open Graph (`og:title`, `og:description`, `og:image`), `sitemap.xml` generado dinámicamente desde las noticias y páginas publicadas, y JSON-LD (`Organization` / `EducationalOrganization`).
+### 5.3 SEO, Generación Automática de Rutas y Redirecciones
+- **Generación automática de enlaces de noticias:** `getStaticPaths()` en [`web/src/pages/noticias/[slug].astro`](../web/src/pages/noticias/%5Bslug%5D.astro) genera automáticamente una URL estática `/noticias/<slug>` por cada archivo `.md` en estado `published`, además de incluir su tarjeta en `/` y `/noticias`.
+- **Redirecciones heredadas de WordPress en [`Caddyfile`](../Caddyfile):**
+  - `/2021/06/17/comision-directiva*` → `301` hacia `/comision-directiva`.
+  - `/2019/02/13/hola-mundo*` → `301` hacia `/`.
+  - `/en/*`, `/ja/*`, `/pt/*` → `302` temporal a `/` hasta habilitar Fase 3.
+- **Metadatos y Datos Estructurados:** `<title>`, `meta description`, etiquetas Open Graph (`og:image` específico por artículo) y esquema JSON-LD `Organization` en [`BaseLayout.astro`](../web/src/layouts/BaseLayout.astro).
 
 ---
 
-## 6. Infraestructura en VPS, Seguridad y Migración de Dominio
+## 6. Despliegue Continuo (CI/CD), Seguridad, Respaldos y Dominio
 
-### 6.1 Servicios en `docker-compose.yml`
-- `postgres`: `postgres:16-alpine` (solo red interna, volumen `pg_data`, healthcheck).
-- `directus`: `directus/directus:11` (conectado a `postgres`, volumen `directus_uploads`, memoria limitada con `deploy.resources` si aplica).
-- `astro`: imagen propia basada en `node:22-alpine` (multi-stage build, corre como usuario no-root `node`).
-- `caddy`: `caddy:2-alpine` (puertos `80` y `443`, volúmenes `caddy_data` y `caddy_config`).
+### 6.1 Pipeline de Compilación y Publicación (`deploy.yml`)
+Ante cada cambio guardado en Pages CMS o `git push` sobre `main`, el workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml):
+1. Instala dependencias con Node.js 22 (`npm ci`) y ejecuta `npm run build` dentro de `web/` (~1.5 segundos de compilación).
+2. Si están configurados los *Secrets* del VPS (`VPS_SSH_HOST`, `VPS_SSH_USER`, `VPS_SSH_KEY`), sincroniza `web/dist/` hacia `/srv/cna-site` mediante `rsync --delete` sobre SSH.
+3. *(Alternativa sin VPS)* El mismo repositorio puede conectarse directamente a **Cloudflare Pages** (`Root: web`, `Build: npm run build`, `Output: dist`).
 
-### 6.2 Seguridad Básica del VPS
-- Firewall **UFW** permitiendo únicamente puertos `22` (SSH por llave pública, login root/password deshabilitado), `80` y `443`.
-- PostgreSQL y Astro **no exponen puertos** en `0.0.0.0` (solo accesibles dentro de la red interna de Docker).
-- Variables sensibles (`DB_PASSWORD`, `DIRECTUS_SECRET`, `DIRECTUS_ADMIN_PASSWORD`) exclusivamente en `.env` con permisos `600` (nunca commiteado a Git).
-- Actualizaciones automáticas de seguridad en Ubuntu (`unattended-upgrades`).
+### 6.2 Seguridad y Superficie de Ataque Mínima
+- **Sin panel ni base de datos expuestos en el VPS:** Desaparece la necesidad del subdominio `admin.centronikkei.org.ar`, contenedores Node/Directus abiertos y motores SQL en ejecución.
+- Caddy aplica cabeceras de seguridad (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`), compresión `zstd`/`gzip` y HTTPS automático con Let's Encrypt.
+- En el VPS basta mantener **UFW** con puertos `22` (SSH por llave pública), `80` y `443`.
 
-### 6.3 Backups Automatizados
-- Cron diario (`03:00 AM`) ejecutando `infra/scripts/backup.sh`:
-  1. `pg_dump` comprimido de PostgreSQL.
-  2. Archivo `.tar.gz` del volumen `directus_uploads`.
-  3. Retención local de 7 días + sincronización recomendada a almacenamiento externo económico (`rclone` a Backblaze B2 / Cloudflare R2 / Google Drive institucional).
+### 6.3 Estrategia de Respaldos (Git como Fuente Única)
+- Ya no se requieren cronjobs diarios de `pg_dump` ni backups separados de volúmenes Docker: **todo el código, los textos, los datos JSON y las imágenes/PDFs de `web/public/media/` están versionados en Git y respaldados en GitHub** con historial completo de cambios.
 
 ### 6.4 Checklist de Migración de Dominio (`centronikkei.org.ar`) sin Cortes
-1. **Staging previo:** Desplegar primero en un subdominio de pruebas (ej. `nuevo.centronikkei.org.ar` y `admin-nuevo.centronikkei.org.ar`) apuntando a la IP del VPS para revisión interna del CNA.
-2. **Proteger el correo institucional:** Antes de tocar DNS, verificar y conservar intactos todos los registros **`MX`**, **`TXT` (SPF, DKIM, DMARC)** y subdominios de mail (`mail.`, `webmail.`) para no interrumpir `info@`, `jdn@`, `interdale@`, `copani@`.
-3. **Bajar TTL:** 48 horas antes del cambio, bajar el TTL de los registros `A` (`@` y `www`) a `300` segundos.
-4. **Cutover:** Apuntar `A` de `centronikkei.org.ar`, `www.centronikkei.org.ar` y `admin.centronikkei.org.ar` a la IP del VPS; Caddy emitirá automáticamente los certificados SSL.
-5. **Resguardo del sitio anterior:** Mantener un backup completo del WordPress anterior durante al menos 30 días post-lanzamiento.
+1. **Validación previa:** Revisar el sitio compilado en una URL temporal (Cloudflare Pages `.pages.dev`, Quick Tunnel o subdominio `nuevo.centronikkei.org.ar` en Caddy).
+2. **Proteger el correo institucional:** Conservar intactos todos los registros DNS **`MX`**, **`TXT` (SPF, DKIM, DMARC)** y subdominios de correo (`mail.`, `webmail.`) para no afectar `info@`, `jdn@`, `interdale@` y `copani@`.
+3. **Bajar TTL:** 48 horas antes del cambio, reducir el TTL de los registros `A` / `CNAME` (`@` y `www`) a `300` segundos.
+4. **Cutover:** Apuntar únicamente `centronikkei.org.ar` y `www.centronikkei.org.ar` al VPS (Caddy) o a Cloudflare Pages (ya no se requiere subdominio `admin.`).
+5. **Resguardo histórico:** Conservar durante al menos 30 días el backup del WordPress anterior (y la rama local `legacy-directus` si se desea referencia histórica).
 
 ---
 
 ## 7. Hoja de Ruta de Implementación
 
-### Fase 1 — Lanzamiento Institucional + Novedades (MVP)
-- **Hito 1 — Base de Infraestructura y CMS:** `docker-compose.yml`, `Caddyfile`, esquema de Directus, roles `Editor CNA` y script de *seed* con contenidos e imágenes de `src/assets/`.
-- **Hito 2 — Sistema de Diseño y Layout Global (Astro):** `tokens.css`, `base.css`, `Header`, `Footer`, navegación mobile y componentes base en Vanilla CSS/JS.
-- **Hito 3 — Inicio + Módulo de Novedades:** Hero bento, bloque de Novedades + Destacados, listado `/noticias/` con categorías y paginación, y detalle `/noticias/[slug]`.
-- **Hito 4 — Páginas Institucionales, Programas, Galería y Contacto:** Migración de las 9 páginas restantes con soporte de placeholders claros, visor lightbox `<dialog>` y directorio de contacto sin formulario.
-- **Hito 5 — QA, Staging en VPS y Cutover:** Auditoría Lighthouse (Performance/Accesibilidad/SEO ≥ 90), capacitación breve de 30 min a editores del CNA y migración de DNS.
+### Fase 1 — Lanzamiento Institucional + Novedades Estáticas
+- [x] **Hito 1 — Base de Contenidos y Pages CMS:** Migración de colecciones y singletons a `web/src/content/`, validación Zod en `content.config.mjs` y panel completo en español en `.pages.yml`.
+- [x] **Hito 2 — Sistema de Diseño y Layout Global (Astro SSG):** `tokens.css`, `base.css`, `components.css`, `Header`, `Footer` y scripts modulares en Vanilla JS.
+- [x] **Hito 3 — Portada + Módulo Completo de Novedades:** Hero Bento, bloque de Novedades + Destacados, catálogo `/noticias` con filtro por categoría y vista de artículo `/noticias/[slug]` con soporte de imágenes intercaladas.
+- [ ] **Hito 4 — Páginas Interiores Restantes:** Completar las vistas dedicadas `/cna`, `/comision-directiva`, `/relaciones-internacionales`, `/cursos`, `/confra`, `/joven-destacado-nikkei`, `/dale`, `/galeria` y `/contacto` consumiendo los helpers ya listos en `web/src/lib/content.js`.
+- [ ] **Hito 5 — Conexión a GitHub / Pages CMS y Cutover DNS:** Subir repositorio a GitHub, invitar colaboradores del CNA en Pages CMS, activar deploy automático y migrar el dominio `centronikkei.org.ar`.
 
 ### Fase 2 — Captación y Participación (Posterior)
-- Formularios de preinscripción/consulta por curso y postulación a JDN/DALE!/CONFRA almacenados en Directus con notificaciones.
-- Agenda/Calendario de eventos mensuales (inspirado en Discover Nikkei y APJ).
+- Integración de formularios de preinscripción a cursos y postulaciones (mediante enlaces limpios a Google Forms institucionales, Tally o un endpoint serverless liviano como Cloudflare Pages Functions / Web3Forms, manteniendo el sitio 100% estático).
+- Agenda o calendario de actividades culturales.
 
 ### Fase 3 — Multiidioma (`en` y `ja`) (Posterior)
-- Activación de locales `en` y `ja` en Directus, selector de idioma visible en la barra utilitaria superior, prefijos de ruta `/en/` y `/ja/`, etiquetas `hreflang` y badges de idiomas disponibles por novedad.
+- Habilitación de contenidos traducidos en `web/src/content/` y `.pages.yml`, selector de idioma activo en la barra superior, rutas estáticas `/en/*` y `/ja/*` y etiquetas SEO `hreflang`.
